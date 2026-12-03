@@ -1,0 +1,330 @@
+﻿using System.ComponentModel;
+using System.Runtime.CompilerServices;
+using System.Text.Json.Serialization;
+
+namespace OpenCardGame.Core;
+
+[JsonPolymorphic(TypeDiscriminatorPropertyName = "type")]
+[JsonDerivedType(typeof(TerrainCard), "terrain")]
+[JsonDerivedType(typeof(CityCard), "city")]
+[JsonDerivedType(typeof(BuildingCard), "building")]
+[JsonDerivedType(typeof(WeaponCard), "weapon")]
+[JsonDerivedType(typeof(WarriorCard), "warrior")]
+public abstract class Card : INotifyPropertyChanged
+{
+    private string _nameFont = "Arial";
+    public string NameFont { get => _nameFont; set { if (_nameFont != value) { _nameFont = value; OnPropertyChanged(); } } }
+    private string _idFont = "Arial";
+    public string IdFont { get => _idFont; set { if (_idFont != value) { _idFont = value; OnPropertyChanged(); } } }
+
+    // --- WŁAŚCIWOŚCI CZCIONEK: NAZWA ---
+    private double _nameFontSize = 18;
+    public double NameFontSize { get => _nameFontSize; set { if (_nameFontSize != value) { _nameFontSize = value; OnPropertyChanged(); } } }
+
+    private bool _isNameBold = false;
+    public bool IsNameBold { get => _isNameBold; set { if (_isNameBold != value) { _isNameBold = value; OnPropertyChanged(); } } }
+
+    private bool _isNameItalic = false;
+    public bool IsNameItalic { get => _isNameItalic; set { if (_isNameItalic != value) { _isNameItalic = value; OnPropertyChanged(); } } }
+
+    // --- WŁAŚCIWOŚCI CZCIONEK: ID ---
+    private double _idFontSize = 10;
+    public double IdFontSize { get => _idFontSize; set { if (_idFontSize != value) { _idFontSize = value; OnPropertyChanged(); } } }
+
+    private bool _isIdBold = false;
+    public bool IsIdBold { get => _isIdBold; set { if (_isIdBold != value) { _isIdBold = value; OnPropertyChanged(); } } }
+
+    private bool _isIdItalic = false;
+    public bool IsIdItalic { get => _isIdItalic; set { if (_isIdItalic != value) { _isIdItalic = value; OnPropertyChanged(); } } }
+
+    // --- WŁAŚCIWOŚCI RAMKI KARTY ---
+    private string _frameName = "None"; // Domyślnie brak ramki
+    public string FrameName { get => _frameName; set { if (_frameName != value) { _frameName = value; OnPropertyChanged(); } } }
+
+    private double _frameX = 0;
+    public double FrameX { get => _frameX; set { if (_frameX != value) { _frameX = value; OnPropertyChanged(); } } }
+
+    private double _frameY = 0;
+    public double FrameY { get => _frameY; set { if (_frameY != value) { _frameY = value; OnPropertyChanged(); } } }
+
+    private double _frameWidth = 300;
+    public double FrameWidth { get => _frameWidth; set { if (_frameWidth != value) { _frameWidth = value; OnPropertyChanged(); } } }
+
+    private double _frameHeight = 420;
+    public double FrameHeight { get => _frameHeight; set { if (_frameHeight != value) { _frameHeight = value; OnPropertyChanged(); } } }
+
+    private int _frameZIndex = 0; // Najniższy Z-Index
+    public int FrameZIndex { get => _frameZIndex; set { if (_frameZIndex != value) { _frameZIndex = value; OnPropertyChanged(); } } }
+
+    [JsonIgnore] // Ignorujemy w JSON, bo typ wynika z klasy
+    public abstract CardType CardType { get; }
+    private string _id = string.Empty;
+    public string Id
+    {
+        get => _id;
+        set { if (_id != value) { _id = value; OnPropertyChanged(); } }
+    }
+
+    private string _name = string.Empty;
+    public string Name
+    {
+        get => _name;
+        set { if (_name != value) { _name = value; OnPropertyChanged(); } }
+    }
+
+    private Faction _faction;
+    public Faction Faction
+    {
+        get => _faction;
+        set { if (_faction != value) { _faction = value; OnPropertyChanged(); } }
+    }
+
+    private BackgroundOption _backgroundOption = BackgroundOption.Transparent;
+    public BackgroundOption BackgroundOption
+    {
+        get => _backgroundOption;
+        set { if (_backgroundOption != value) { _backgroundOption = value; OnPropertyChanged(); } }
+    }
+
+    public string[] Authors { get; set; } = [];
+    public Cost Cost { get; set; } = new();
+    public Consumption Consumption { get; set; } = new();
+    public List<Bonus> Bonuses { get; set; } = [];
+    public string? ArtworkPath { get; set; }
+
+    // --- WŁAŚCIWOŚCI NAZWY KARTY ---
+    private double _nameX = 40;
+    public double NameX { get => _nameX; set { if (_nameX != value) { _nameX = value; OnPropertyChanged(); } } }
+
+    private double _nameY = 10;
+    public double NameY { get => _nameY; set { if (_nameY != value) { _nameY = value; OnPropertyChanged(); } } }
+
+    private int _nameZIndex = 10;
+    public int NameZIndex { get => _nameZIndex; set { if (_nameZIndex != value) { _nameZIndex = value; OnPropertyChanged(); } } }
+
+    // --- WŁAŚCIWOŚCI ID KARTY ---
+    private double _idX = 40;
+    public double IdX { get => _idX; set { if (_idX != value) { _idX = value; OnPropertyChanged(); } } }
+
+    private double _idY = 35;
+    public double IdY { get => _idY; set { if (_idY != value) { _idY = value; OnPropertyChanged(); } } }
+
+    private int _idZIndex = 10;
+    public int IdZIndex { get => _idZIndex; set { if (_idZIndex != value) { _idZIndex = value; OnPropertyChanged(); } } }
+
+    // --- WŁAŚCIWOŚCI GRAFIKI (ART) ---
+    private double _artX = 15;
+    public double ArtX { get => _artX; set { if (_artX != value) { _artX = value; OnPropertyChanged(); } } }
+
+    private double _artY = 70;
+    public double ArtY { get => _artY; set { if (_artY != value) { _artY = value; OnPropertyChanged(); } } }
+
+    private double _artWidth = 270;
+    public double ArtWidth { get => _artWidth; set { if (_artWidth != value) { _artWidth = value; OnPropertyChanged(); } } }
+
+    private double _artHeight = 180;
+    public double ArtHeight { get => _artHeight; set { if (_artHeight != value) { _artHeight = value; OnPropertyChanged(); } } }
+
+    private int _artZIndex = 1;
+    public int ArtZIndex { get => _artZIndex; set { if (_artZIndex != value) { _artZIndex = value; OnPropertyChanged(); } } }
+
+    // --- WŁAŚCIWOŚCI STOPKI ---
+    private double _footerX = 50;
+    public double FooterX { get => _footerX; set { if (_footerX != value) { _footerX = value; OnPropertyChanged(); } } }
+
+    private double _footerY = 330;
+    public double FooterY { get => _footerY; set { if (_footerY != value) { _footerY = value; OnPropertyChanged(); } } }
+
+    private int _footerZIndex = 10;
+    public int FooterZIndex { get => _footerZIndex; set { if (_footerZIndex != value) { _footerZIndex = value; OnPropertyChanged(); } } }
+
+    // --- WŁAŚCIWOŚCI OBRAZKA FRAKCJI ---
+    private const double FactionAspectRatio = 240.0 / 1024.0;
+    private bool _isUpdatingFactionSize = false;
+
+    private double _factionX = 10;
+    public double FactionX { get => _factionX; set { if (_factionX != value) { _factionX = value; OnPropertyChanged(); } } }
+
+    private double _factionY = 10;
+    public double FactionY { get => _factionY; set { if (_factionY != value) { _factionY = value; OnPropertyChanged(); } } }
+
+    private double _factionWidth = 60;
+    public double FactionWidth
+    {
+        get => _factionWidth;
+        set
+        {
+            if (_isUpdatingFactionSize) return;
+            if (System.Math.Abs(_factionWidth - value) > 0.01)
+            {
+                _isUpdatingFactionSize = true;
+                _factionWidth = value;
+                _factionHeight = value / FactionAspectRatio;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(FactionHeight));
+                _isUpdatingFactionSize = false;
+            }
+        }
+    }
+
+    private double _factionHeight = 256;
+    public double FactionHeight
+    {
+        get => _factionHeight;
+        set
+        {
+            if (_isUpdatingFactionSize) return;
+            if (System.Math.Abs(_factionHeight - value) > 0.01)
+            {
+                _isUpdatingFactionSize = true;
+                _factionHeight = value;
+                _factionWidth = value * FactionAspectRatio;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(FactionWidth));
+                _isUpdatingFactionSize = false;
+            }
+        }
+    }
+
+    private int _factionZIndex = 5;
+    public int FactionZIndex { get => _factionZIndex; set { if (_factionZIndex != value) { _factionZIndex = value; OnPropertyChanged(); } } }
+
+    // Mechanizm powiadamiania UI
+    public event PropertyChangedEventHandler? PropertyChanged;
+    protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
+        => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+
+    // --- WŁAŚCIWOŚCI IKONY MAX ROBOTNIKÓW ---
+    private const double MaxWorkersAspectRatio = 520.0 / 540.0;
+    private bool _isUpdatingMaxWorkersSize = false;
+
+    private double _maxWorkersX = 10;
+    public double MaxWorkersX { get => _maxWorkersX; set { if (_maxWorkersX != value) { _maxWorkersX = value; OnPropertyChanged(); } } }
+
+    private double _maxWorkersY = 360;
+    public double MaxWorkersY { get => _maxWorkersY; set { if (_maxWorkersY != value) { _maxWorkersY = value; OnPropertyChanged(); } } }
+
+    private double _maxWorkersWidth = 50;
+    public double MaxWorkersWidth
+    {
+        get => _maxWorkersWidth;
+        set
+        {
+            if (_isUpdatingMaxWorkersSize) return;
+            if (System.Math.Abs(_maxWorkersWidth - value) > 0.01)
+            {
+                _isUpdatingMaxWorkersSize = true;
+                _maxWorkersWidth = value;
+                _maxWorkersHeight = value / MaxWorkersAspectRatio;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(MaxWorkersHeight));
+                _isUpdatingMaxWorkersSize = false;
+            }
+        }
+    }
+
+    private double _maxWorkersHeight = 52;
+    public double MaxWorkersHeight
+    {
+        get => _maxWorkersHeight;
+        set
+        {
+            if (_isUpdatingMaxWorkersSize) return;
+            if (System.Math.Abs(_maxWorkersHeight - value) > 0.01)
+            {
+                _isUpdatingMaxWorkersSize = true;
+                _maxWorkersHeight = value;
+                _maxWorkersWidth = value * MaxWorkersAspectRatio;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(MaxWorkersWidth));
+                _isUpdatingMaxWorkersSize = false;
+            }
+        }
+    }
+
+    private int _maxWorkersZIndex = 6;
+    public int MaxWorkersZIndex { get => _maxWorkersZIndex; set { if (_maxWorkersZIndex != value) { _maxWorkersZIndex = value; OnPropertyChanged(); } } }
+}
+
+// --- Klasy pomocnicze, używane wewnątrz Card ---
+
+public sealed class Cost : INotifyPropertyChanged
+{
+    private int _initiative;
+    public int Initiative
+    {
+        get => _initiative;
+        set { if (_initiative != value) { _initiative = value; OnPropertyChanged(); } }
+    }
+
+    private int? _production;
+    public int? Production
+    {
+        get => _production;
+        set { if (_production != value) { _production = value; OnPropertyChanged(); } }
+    }
+
+    private int? _steel;
+    public int? Steel
+    {
+        get => _steel;
+        set { if (_steel != value) { _steel = value; OnPropertyChanged(); } }
+    }
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+    protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
+        => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+}
+
+public sealed class Consumption : INotifyPropertyChanged
+{
+    private int? _fuel;
+    public int? Fuel
+    {
+        get => _fuel;
+        set { if (_fuel != value) { _fuel = value; OnPropertyChanged(); } }
+    }
+
+    private int? _production;
+    public int? Production
+    {
+        get => _production;
+        set { if (_production != value) { _production = value; OnPropertyChanged(); } }
+    }
+
+    private int? _steel;
+    public int? Steel
+    {
+        get => _steel;
+        set { if (_steel != value) { _steel = value; OnPropertyChanged(); } }
+    }
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+    protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
+        => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+}
+
+public sealed class Bonus
+{
+    public BonusType Type { get; set; }
+    public int Value { get; set; }
+
+    // Opcjonalne warunki, np. bonus tylko dla czołgów (Tank) lub frakcji Czerwonej (Red)
+    public WeaponType? TargetWeaponType { get; set; }
+    public Faction? TargetFaction { get; set; }
+    public string? TargetClan { get; set; }
+}
+
+public sealed class ResourceYield
+{
+    public ResourceType Resource { get; set; }
+    public int Amount { get; set; } = 1;
+}
+
+public sealed class Conversion
+{
+    public ResourceType Input { get; set; }
+    public int InputAmount { get; set; } = 1;
+    public ResourceType Output { get; set; }
+    public int OutputPerWorker { get; set; } = 1;
+}

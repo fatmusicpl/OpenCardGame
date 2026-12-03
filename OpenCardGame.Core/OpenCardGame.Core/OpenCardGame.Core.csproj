@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Assets\Factions\BLUE.png" />
+    <None Remove="Assets\Factions\GREEN.png" />
+    <None Remove="Assets\Factions\NEUTRAL.png" />
+    <None Remove="Assets\Factions\RED.png" />
+    <None Remove="Assets\Factions\WHITE.png" />
+    <None Remove="Assets\Factions\YELLOW.png" />
+    <None Remove="Assets\Icons\Attributes\MaxWorkers2.png" />
+    <None Remove="Assets\Icons\Attributes\MaxWorkers3.png" />
+    <None Remove="Assets\Icons\Attributes\MaxWorkers4.png" />
+    <None Remove="Assets\Icons\Attributes\MaxWorkers5.png" />
+    <None Remove="Assets\Icons\Attributes\MaxWorkers6.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\CardBorders\Neutral1.png" />
+    <EmbeddedResource Include="Assets\CardBorders\Neutral2.png" />
+    <EmbeddedResource Include="Assets\CardBorders\Neutral3.png" />
+    <EmbeddedResource Include="Assets\Factions\BLUE.png" />
+    <EmbeddedResource Include="Assets\Factions\GREEN.png" />
+    <EmbeddedResource Include="Assets\Factions\NEUTRAL.png" />
+    <EmbeddedResource Include="Assets\Factions\RED.png" />
+    <EmbeddedResource Include="Assets\Factions\WHITE.png" />
+    <EmbeddedResource Include="Assets\Factions\YELLOW.png" />
+    <EmbeddedResource Include="Assets\Icons\Attributes\MaxWorkers2.png" />
+    <EmbeddedResource Include="Assets\Icons\Attributes\MaxWorkers3.png" />
+    <EmbeddedResource Include="Assets\Icons\Attributes\MaxWorkers4.png" />
+    <EmbeddedResource Include="Assets\Icons\Attributes\MaxWorkers5.png" />
+    <EmbeddedResource Include="Assets\Icons\Attributes\MaxWorkers6.png" />
+  </ItemGroup>
+
+</Project>

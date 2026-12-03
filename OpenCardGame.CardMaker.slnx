@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="OpenCardGame.CardMaker/OpenCardGame.CardMaker.csproj" />
+  <Project Path="OpenCardGame.Core/OpenCardGame.Core/OpenCardGame.Core.csproj" />
+</Solution>
