@@ -1,0 +1,55 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:OpenCardGame.CardMaker.ViewModels"
+             xmlns:core="using:OpenCardGame.Core"
+             x:Class="OpenCardGame.CardMaker.Views.PropertiesPanelView"
+             x:DataType="vm:MainWindowViewModel">
+    <Grid>
+        <Expander IsExpanded="True" HorizontalContentAlignment="Stretch" HorizontalAlignment="Stretch"
+                  Background="White" Padding="15,5,15,15" CornerRadius="6">
+            <Expander.Header>
+                <Thumb DragDelta="PropsPanel_DragDelta" Tapped="Header_Tapped" Cursor="SizeAll" HorizontalAlignment="Stretch">
+                    <Thumb.Template>
+                        <ControlTemplate>
+                            <Grid Height="40" HorizontalAlignment="Stretch">
+                                <TextBlock Text="Właściwości karty" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" Foreground="#333"/>
+                            </Grid>
+                        </ControlTemplate>
+                    </Thumb.Template>
+                </Thumb>
+            </Expander.Header>
+            <ScrollViewer HorizontalAlignment="Stretch" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="15" HorizontalAlignment="Stretch">
+                    <TextBlock Text="ID Karty:" FontWeight="Bold"/>
+                    <TextBox Text="{Binding SelectedCard.Id}" IsReadOnly="True" Background="#EEEEEE"/>
+                    <TextBlock Text="Nazwa:" FontWeight="Bold"/>
+                    <TextBox Text="{Binding SelectedCard.Name}"/>
+                    <TextBlock Text="Frakcja:" FontWeight="Bold"/>
+                    <ComboBox ItemsSource="{Binding Factions}" SelectedItem="{Binding SelectedCard.Faction}" HorizontalAlignment="Stretch"/>
+                    <TextBlock Text="Typ karty:" FontWeight="Bold"/>
+                    <ComboBox ItemsSource="{Binding CardTypes}" SelectedItem="{Binding SelectedCard.CardType}" IsEnabled="False" HorizontalAlignment="Stretch"/>
+                    <TextBlock Text="Koszty zagrania:" FontWeight="Bold" Margin="0,10,0,0"/>
+                    <Grid ColumnDefinitions="*, *, *" ColumnSpacing="10">
+                        <StackPanel Grid.Column="0" Spacing="5"><TextBlock Text="Inicjatywa:" FontSize="12"/><NumericUpDown Value="{Binding SelectedCard.Cost.Initiative}" Minimum="0" Maximum="100" FormatString="0"/></StackPanel>
+                        <StackPanel Grid.Column="1" Spacing="5"><TextBlock Text="Produkcja:" FontSize="12"/><NumericUpDown Value="{Binding SelectedCard.Cost.Production}" Minimum="0" Maximum="100" FormatString="0"/></StackPanel>
+                        <StackPanel Grid.Column="2" Spacing="5"><TextBlock Text="Stal:" FontSize="12"/><NumericUpDown Value="{Binding SelectedCard.Cost.Steel}" Minimum="0" Maximum="100" FormatString="0"/></StackPanel>
+                    </Grid>
+                    <Separator Margin="0,5"/>
+                    <StackPanel DataContext="{Binding SelectedCard}" x:DataType="core:TerrainCard" Spacing="15">
+                        <TextBlock Text="Typ Terenu:" FontWeight="Bold"/>
+                        <ComboBox ItemsSource="{Binding $parent[UserControl].DataContext.TerrainTypes}" SelectedItem="{Binding TerrainType}" HorizontalAlignment="Stretch"/>
+                        <TextBlock Text="Maks. Robotników:" FontWeight="Bold"/>
+                        <NumericUpDown Value="{Binding MaxWorkers}" Minimum="2" Maximum="6" Increment="1" FormatString="0"/>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Expander>
+        <Thumb Width="20" Height="20" HorizontalAlignment="Right" VerticalAlignment="Bottom" DragDelta="PropsPanelResize_DragDelta" Cursor="BottomRightCorner" Background="Transparent">
+            <Thumb.Template>
+                <ControlTemplate>
+                    <TextBlock Text="◢" Foreground="#999" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </ControlTemplate>
+            </Thumb.Template>
+        </Thumb>
+    </Grid>
+</UserControl>

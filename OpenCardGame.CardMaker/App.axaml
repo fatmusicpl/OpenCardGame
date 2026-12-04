@@ -1,14 +1,22 @@
 ﻿<Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="OpenCardGame.CardMaker.App"
              xmlns:local="using:OpenCardGame.CardMaker"
+             x:Class="OpenCardGame.CardMaker.App"
              RequestedThemeVariant="Default">
-             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
-
-    <Application.DataTemplates>
-        <local:ViewLocator />
-    </Application.DataTemplates>
-
+             
+    <Application.Resources>
+        <local:BackgroundOptionToBrushConverter x:Key="BgConverter"/>
+        <local:FactionToImageConverter x:Key="FactionImgConverter"/>
+        <local:MaxWorkersToImageConverter x:Key="MaxWorkersImgConverter"/>
+        <local:StringToFontFamilyConverter x:Key="FontFamilyConverter"/>
+        <local:FontNameConverter x:Key="FontNameConverter"/>
+        <local:BoolToFontWeightConverter x:Key="BoldConverter"/>
+        <local:BoolToFontStyleConverter x:Key="ItalicConverter"/>
+        <local:FrameToImageConverter x:Key="FrameImgConverter"/>
+        <local:TitleBoxToImageConverter x:Key="TitleBoxImgConverter"/>
+        <local:HexToBrushConverter x:Key="HexToBrushConverter"/>
+    </Application.Resources>
+    
     <Application.Styles>
         <FluentTheme />
     </Application.Styles>
