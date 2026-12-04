@@ -12,6 +12,24 @@ namespace OpenCardGame.Core;
 [JsonDerivedType(typeof(WarriorCard), "warrior")]
 public abstract class Card : INotifyPropertyChanged
 {
+    // --- WŁAŚCIWOŚCI TŁA NAZWY (TITLE BOX) ---
+    private string _titleBoxName = "None";
+    public string TitleBoxName { get => _titleBoxName; set { if (_titleBoxName != value) { _titleBoxName = value; OnPropertyChanged(); } } }
+
+    private double _titleBoxX = 40;
+    public double TitleBoxX { get => _titleBoxX; set { if (_titleBoxX != value) { _titleBoxX = value; OnPropertyChanged(); } } }
+
+    private double _titleBoxY = 10;
+    public double TitleBoxY { get => _titleBoxY; set { if (_titleBoxY != value) { _titleBoxY = value; OnPropertyChanged(); } } }
+
+    private double _titleBoxWidth = 220;
+    public double TitleBoxWidth { get => _titleBoxWidth; set { if (_titleBoxWidth != value) { _titleBoxWidth = value; OnPropertyChanged(); } } }
+
+    private double _titleBoxHeight = 40;
+    public double TitleBoxHeight { get => _titleBoxHeight; set { if (_titleBoxHeight != value) { _titleBoxHeight = value; OnPropertyChanged(); } } }
+
+    private int _titleBoxZIndex = 5;
+    public int TitleBoxZIndex { get => _titleBoxZIndex; set { if (_titleBoxZIndex != value) { _titleBoxZIndex = value; OnPropertyChanged(); } } }
     private string _nameFont = "Arial";
     public string NameFont { get => _nameFont; set { if (_nameFont != value) { _nameFont = value; OnPropertyChanged(); } } }
     private string _idFont = "Arial";
@@ -59,6 +77,15 @@ public abstract class Card : INotifyPropertyChanged
     [JsonIgnore] // Ignorujemy w JSON, bo typ wynika z klasy
     public abstract CardType CardType { get; }
     private string _id = string.Empty;
+
+    // --- WŁAŚCIWOŚCI KOLORU TEKSTU ---
+    private string _nameColor = "#FFFFFF"; // Domyślnie biały
+    public string NameColor { get => _nameColor; set { if (_nameColor != value) { _nameColor = value; OnPropertyChanged(); } } }
+
+    private string _idColor = "#D3D3D3"; // Domyślnie jasnoszary
+    public string IdColor { get => _idColor; set { if (_idColor != value) { _idColor = value; OnPropertyChanged(); } } }
+
+
     public string Id
     {
         get => _id;

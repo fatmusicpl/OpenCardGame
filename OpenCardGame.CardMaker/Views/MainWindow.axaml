@@ -16,8 +16,9 @@
         <local:FontNameConverter x:Key="FontNameConverter"/>
         <local:BoolToFontWeightConverter x:Key="BoldConverter"/>
         <local:BoolToFontStyleConverter x:Key="ItalicConverter"/>
-        <!-- NOWY KONWERTER RAMKI -->
         <local:FrameToImageConverter x:Key="FrameImgConverter"/>
+        <local:TitleBoxToImageConverter x:Key="TitleBoxImgConverter"/>
+        <local:HexToBrushConverter x:Key="HexToBrushConverter"/>
     </Window.Resources>
 
     <Grid ColumnDefinitions="300, *">
@@ -60,7 +61,7 @@
                         
                         <Canvas PointerPressed="Canvas_PointerPressed">
                             
-                            <!-- RAMKA KARTY (Zawsze na samym spodzie) -->
+                            <!-- RAMKA KARTY -->
                             <Thumb Canvas.Left="{Binding SelectedCard.FrameX}" Canvas.Top="{Binding SelectedCard.FrameY}"
                                    Width="{Binding SelectedCard.FrameWidth}" Height="{Binding SelectedCard.FrameHeight}"
                                    ZIndex="{Binding SelectedCard.FrameZIndex}"
@@ -70,6 +71,21 @@
                                         <Grid>
                                             <Image Source="{Binding SelectedCard.FrameName, Converter={StaticResource FrameImgConverter}}" Stretch="Fill" />
                                             <Border BorderThickness="2" BorderBrush="Goldenrod" Background="Transparent" IsVisible="{Binding $parent[Window].DataContext.IsFrameSelected}" />
+                                        </Grid>
+                                    </ControlTemplate>
+                                </Thumb.Template>
+                            </Thumb>
+
+                            <!-- TŁO NAZWY (TITLE BOX) -->
+                            <Thumb Canvas.Left="{Binding SelectedCard.TitleBoxX}" Canvas.Top="{Binding SelectedCard.TitleBoxY}"
+                                   Width="{Binding SelectedCard.TitleBoxWidth}" Height="{Binding SelectedCard.TitleBoxHeight}"
+                                   ZIndex="{Binding SelectedCard.TitleBoxZIndex}"
+                                   DragDelta="TitleBoxThumb_DragDelta" Tapped="TitleBoxThumb_Tapped" Cursor="SizeAll">
+                                <Thumb.Template>
+                                    <ControlTemplate>
+                                        <Grid>
+                                            <Image Source="{Binding SelectedCard.TitleBoxName, Converter={StaticResource TitleBoxImgConverter}}" Stretch="Fill" />
+                                            <Border BorderThickness="2" BorderBrush="Goldenrod" Background="Transparent" IsVisible="{Binding $parent[Window].DataContext.IsTitleBoxSelected}" />
                                         </Grid>
                                     </ControlTemplate>
                                 </Thumb.Template>
@@ -129,13 +145,14 @@
                                 <Thumb.Template>
                                     <ControlTemplate>
                                         <Grid>
-                                            <Border Background="#DD000000" CornerRadius="8" Padding="5">
+                                            <Border Background="#33000000" CornerRadius="8" Padding="5">
                                                 <TextBlock Text="{Binding SelectedCard.Name}" 
+                                                           Foreground="{Binding SelectedCard.NameColor, Converter={StaticResource HexToBrushConverter}}"
                                                            FontFamily="{Binding SelectedCard.NameFont, Converter={StaticResource FontFamilyConverter}}" 
                                                            FontSize="{Binding SelectedCard.NameFontSize}"
                                                            FontWeight="{Binding SelectedCard.IsNameBold, Converter={StaticResource BoldConverter}}"
                                                            FontStyle="{Binding SelectedCard.IsNameItalic, Converter={StaticResource ItalicConverter}}"
-                                                           TextWrapping="Wrap" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                           TextWrapping="Wrap" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                             </Border>
                                             <Border BorderThickness="2" BorderBrush="Goldenrod" Background="Transparent" IsVisible="{Binding $parent[Window].DataContext.IsNameSelected}" />
                                         </Grid>
@@ -152,11 +169,12 @@
                                         <Grid>
                                             <Border Background="#AA000000" CornerRadius="4" Padding="2">
                                                 <TextBlock Text="{Binding SelectedCard.Id}" 
+                                                           Foreground="{Binding SelectedCard.IdColor, Converter={StaticResource HexToBrushConverter}}"
                                                            FontFamily="{Binding SelectedCard.IdFont, Converter={StaticResource FontFamilyConverter}}" 
                                                            FontSize="{Binding SelectedCard.IdFontSize}"
                                                            FontWeight="{Binding SelectedCard.IsIdBold, Converter={StaticResource BoldConverter}}"
                                                            FontStyle="{Binding SelectedCard.IsIdItalic, Converter={StaticResource ItalicConverter}}"
-                                                           Foreground="LightGray" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                             </Border>
                                             <Border BorderThickness="2" BorderBrush="Goldenrod" Background="Transparent" IsVisible="{Binding $parent[Window].DataContext.IsIdSelected}" />
                                         </Grid>
@@ -274,32 +292,43 @@
                                     <TextBlock Text="Tło podglądu:" FontWeight="Bold"/>
                                     <ComboBox ItemsSource="{Binding BackgroundOptions}" SelectedItem="{Binding SelectedCard.BackgroundOption}" HorizontalAlignment="Stretch"/>
                                     
-                                    <Separator Margin="0,5"/>
-                                    
                                     <!-- SEKCJA RAMKI -->
                                     <Separator Margin="0,5"/>
-                                    
-                                    <!-- Wybór ramki (zawsze widoczny) -->
-                                    <TextBlock Text="Wybierz ramkę:" FontWeight="Bold"/>
+                                    <TextBlock Text="Ramka karty:" FontWeight="Bold"/>
                                     <ComboBox ItemsSource="{Binding AvailableFrames}" 
                                               SelectedItem="{Binding SelectedCard.FrameName}" 
                                               HorizontalAlignment="Stretch"/>
                                     
-                                    <!-- Zaznaczanie i edycja wymiarów ramki -->
-                                    <CheckBox Content="Zaznacz ramkę do edycji" IsChecked="{Binding IsFrameSelected}" FontWeight="SemiBold" Margin="0,10,0,0"/>
+                                    <CheckBox Content="Zaznacz ramkę do edycji" IsChecked="{Binding IsFrameSelected}" FontWeight="SemiBold"/>
                                     <StackPanel IsVisible="{Binding IsFrameSelected}" Spacing="5">
                                         <Grid ColumnDefinitions="*, *" RowDefinitions="Auto, Auto" ColumnSpacing="10" RowSpacing="5">
                                             <TextBlock Grid.Row="0" Grid.Column="0" Text="Szerokość:"/><NumericUpDown Grid.Row="1" Grid.Column="0" Value="{Binding SelectedCard.FrameWidth}" Minimum="10" Maximum="400" FormatString="0"/>
                                             <TextBlock Grid.Row="0" Grid.Column="1" Text="Wysokość:"/><NumericUpDown Grid.Row="1" Grid.Column="1" Value="{Binding SelectedCard.FrameHeight}" Minimum="10" Maximum="500" FormatString="0"/>
                                         </Grid>
-                                        <TextBlock Text="Warstwa (Z-Index):" FontSize="12"/>
                                         <NumericUpDown Value="{Binding SelectedCard.FrameZIndex}" Minimum="0" Maximum="100" FormatString="0"/>
+                                    </StackPanel>
+
+                                    <!-- SEKCJA TŁA NAZWY -->
+                                    <Separator Margin="0,5"/>
+                                    <TextBlock Text="Tło nazwy (Title Box):" FontWeight="Bold"/>
+                                    <ComboBox ItemsSource="{Binding AvailableTitleBoxes}" 
+                                              SelectedItem="{Binding SelectedCard.TitleBoxName}" 
+                                              HorizontalAlignment="Stretch"/>
+                                    
+                                    <CheckBox Content="Zaznacz tło nazwy do edycji" IsChecked="{Binding IsTitleBoxSelected}" FontWeight="SemiBold"/>
+                                    <StackPanel IsVisible="{Binding IsTitleBoxSelected}" Spacing="5">
+                                        <Grid ColumnDefinitions="*, *" RowDefinitions="Auto, Auto" ColumnSpacing="10" RowSpacing="5">
+                                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Szerokość:"/><NumericUpDown Grid.Row="1" Grid.Column="0" Value="{Binding SelectedCard.TitleBoxWidth}" Minimum="10" Maximum="400" FormatString="0"/>
+                                            <TextBlock Grid.Row="0" Grid.Column="1" Text="Wysokość:"/><NumericUpDown Grid.Row="1" Grid.Column="1" Value="{Binding SelectedCard.TitleBoxHeight}" Minimum="10" Maximum="500" FormatString="0"/>
+                                        </Grid>
+                                        <NumericUpDown Value="{Binding SelectedCard.TitleBoxZIndex}" Minimum="0" Maximum="100" FormatString="0"/>
                                     </StackPanel>
                                     
                                     <Separator Margin="0,5"/>
 
-                                    <TextBlock Text="Zaznaczone elementy:" FontWeight="Bold" Foreground="Goldenrod" Margin="0,10,0,0"/>
+                                    <TextBlock Text="Pozostałe elementy:" FontWeight="Bold" Foreground="Goldenrod"/>
                                     
+                                    <!-- NAZWA KARTY - EDYCJA -->
                                     <CheckBox Content="Nazwa karty (Z-Index)" IsChecked="{Binding IsNameSelected}" FontWeight="SemiBold"/>
                                     <StackPanel IsVisible="{Binding IsNameSelected}" Spacing="5">
                                         <Grid ColumnDefinitions="*, 110" ColumnSpacing="10">
@@ -316,13 +345,28 @@
                                                 <NumericUpDown Value="{Binding SelectedCard.NameFontSize}" Minimum="8" Maximum="72" FormatString="0" HorizontalAlignment="Stretch"/>
                                             </StackPanel>
                                         </Grid>
-                                        <StackPanel Orientation="Horizontal" Spacing="15">
+                                        
+                                        <!-- KOLOR NAZWY -->
+                                        <TextBlock Text="Kolor nazwy:" FontSize="12" Margin="0,5,0,0"/>
+                                        <ComboBox ItemsSource="{Binding AvailableColors}" SelectedItem="{Binding SelectedCard.NameColor}" HorizontalAlignment="Stretch">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal" Spacing="10">
+                                                        <Border Width="16" Height="16" Background="{Binding Converter={StaticResource HexToBrushConverter}}" BorderBrush="Gray" BorderThickness="1"/>
+                                                        <TextBlock Text="{Binding}" VerticalAlignment="Center"/>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+
+                                        <StackPanel Orientation="Horizontal" Spacing="15" Margin="0,5,0,0">
                                             <CheckBox Content="Pogrubienie" IsChecked="{Binding SelectedCard.IsNameBold}"/>
                                             <CheckBox Content="Kursywa" IsChecked="{Binding SelectedCard.IsNameItalic}"/>
                                         </StackPanel>
                                         <NumericUpDown Value="{Binding SelectedCard.NameZIndex}" Minimum="0" Maximum="100" FormatString="0"/>
                                     </StackPanel>
 
+                                    <!-- ID KARTY - EDYCJA -->
                                     <CheckBox Content="ID Karty (Z-Index)" IsChecked="{Binding IsIdSelected}" FontWeight="SemiBold"/>
                                     <StackPanel IsVisible="{Binding IsIdSelected}" Spacing="5">
                                         <Grid ColumnDefinitions="*, 110" ColumnSpacing="10">
@@ -339,14 +383,27 @@
                                                 <NumericUpDown Value="{Binding SelectedCard.IdFontSize}" Minimum="6" Maximum="72" FormatString="0" HorizontalAlignment="Stretch"/>
                                             </StackPanel>
                                         </Grid>
-                                        <StackPanel Orientation="Horizontal" Spacing="15">
+                                        
+                                        <!-- KOLOR ID -->
+                                        <TextBlock Text="Kolor ID:" FontSize="12" Margin="0,5,0,0"/>
+                                        <ComboBox ItemsSource="{Binding AvailableColors}" SelectedItem="{Binding SelectedCard.IdColor}" HorizontalAlignment="Stretch">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal" Spacing="10">
+                                                        <Border Width="16" Height="16" Background="{Binding Converter={StaticResource HexToBrushConverter}}" BorderBrush="Gray" BorderThickness="1"/>
+                                                        <TextBlock Text="{Binding}" VerticalAlignment="Center"/>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+
+                                        <StackPanel Orientation="Horizontal" Spacing="15" Margin="0,5,0,0">
                                             <CheckBox Content="Pogrubienie" IsChecked="{Binding SelectedCard.IsIdBold}"/>
                                             <CheckBox Content="Kursywa" IsChecked="{Binding SelectedCard.IsIdItalic}"/>
                                         </StackPanel>
                                         <NumericUpDown Value="{Binding SelectedCard.IdZIndex}" Minimum="0" Maximum="100" FormatString="0"/>
                                     </StackPanel>
 
-                                    <!-- Reszta sekcji (Art, Stopka, Frakcja itp.) -->
                                     <CheckBox Content="Grafika / Art (Z-Index)" IsChecked="{Binding IsArtSelected}" FontWeight="SemiBold"/>
                                     <StackPanel IsVisible="{Binding IsArtSelected}" Spacing="5">
                                         <Grid ColumnDefinitions="*, *" RowDefinitions="Auto, Auto" ColumnSpacing="10" RowSpacing="5">

@@ -18,6 +18,7 @@
     <None Remove="Assets\Icons\Attributes\MaxWorkers4.png" />
     <None Remove="Assets\Icons\Attributes\MaxWorkers5.png" />
     <None Remove="Assets\Icons\Attributes\MaxWorkers6.png" />
+    <None Remove="Assets\TitleBoxes\Neutral1.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -35,6 +36,7 @@
     <EmbeddedResource Include="Assets\Icons\Attributes\MaxWorkers4.png" />
     <EmbeddedResource Include="Assets\Icons\Attributes\MaxWorkers5.png" />
     <EmbeddedResource Include="Assets\Icons\Attributes\MaxWorkers6.png" />
+    <EmbeddedResource Include="Assets\TitleBoxes\Neutral1.png" />
   </ItemGroup>
 
 </Project>

@@ -8,7 +8,10 @@ using OpenCardGame.Core;
 
 namespace OpenCardGame.CardMaker.ViewModels;
 
-public enum CardElement { None, Name, Id, Art, Footer, Faction, MaxWorkersIcon, Frame }
+public enum CardElement { None, Name, Id, Art, Footer, Faction, MaxWorkersIcon, Frame, TitleBox }
+
+public record ColorOption(string Name, string Hex);
+
 
 public partial class MainWindowViewModel : ViewModelBase
 {
@@ -44,11 +47,29 @@ public partial class MainWindowViewModel : ViewModelBase
     public IReadOnlyList<BackgroundOption> BackgroundOptions { get; } = Enum.GetValues<BackgroundOption>();
     public IReadOnlyList<CardType> CardTypes { get; } = Enum.GetValues<CardType>();
 
+    public IReadOnlyList<string> AvailableColors { get; } = new List<string>
+    {
+        "#FFFFFF", // Biały
+        "#000000", // Czarny
+        "#FFD700", // Złoty
+        "#C0C0C0", // Srebrny
+        "#FF4C4C", // Czerwony
+        "#4C9AFF", // Niebieski
+        "#4CFF4C"  // Zielony
+    };
+
     // Lista ramek (podmień nazwy na swoje pliki z Core/Assets/Frames)
     public IReadOnlyList<string> AvailableFrames { get; } = new List<string>
     {
         "None", "Neutral1.png", "Neutral2.png", "Neutral3.png"
     };
+
+    public IReadOnlyList<string> AvailableTitleBoxes { get; } = new List<string>
+    {
+        "None", "Neutral1.png",  // Wpisz nazwy swoich plików
+    };
+
+    [ObservableProperty] private bool _isTitleBoxSelected;
 
     public IReadOnlyList<string> AvailableFonts { get; } = new List<string>
     {
