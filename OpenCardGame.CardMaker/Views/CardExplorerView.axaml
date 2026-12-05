@@ -6,8 +6,16 @@
              x:DataType="vm:MainWindowViewModel">
     <Border BorderBrush="Gray" BorderThickness="0,0,1,0" Padding="10">
         <DockPanel>
-            <Button DockPanel.Dock="Bottom" Content="+ Utwórz nową kartę" Command="{Binding CreateCardCommand}"
-                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="0,10,0,0" Padding="10"/>
+            <!-- NOWY UKŁAD PRZYCISKÓW NA DOLE -->
+            <StackPanel DockPanel.Dock="Bottom" Spacing="5" Margin="0,10,0,0">
+                <Button Content="+ Utwórz nową kartę" Command="{Binding CreateCardCommand}"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="10"/>
+                <Button Content="💾 Zapisz zmiany" Command="{Binding SaveCardsCommand}"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="10" Background="#E0E0E0"/>
+                <Button Content="🖨️ Eksportuj do PDF" Command="{Binding ExportToPdfCommand}" 
+            HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="10" Background="#D0E0FF"/>
+            </StackPanel>
+
             <StackPanel DockPanel.Dock="Top" Spacing="5" Margin="0,0,0,15">
                 <TextBlock Text="Wybierz zbiór:" FontWeight="Bold"/>
                 <ComboBox ItemsSource="{Binding SetCodes}" SelectedItem="{Binding SelectedSetCode}" HorizontalAlignment="Stretch"/>
@@ -16,14 +24,39 @@
                     <Button Grid.Column="1" Content="+" Command="{Binding AddSetCodeCommand}" Padding="10,0"/>
                 </Grid>
             </StackPanel>
+            
             <TextBlock DockPanel.Dock="Top" Text="Lista Kart:" FontWeight="Bold" Margin="0,0,0,5"/>
+            
             <ListBox ItemsSource="{Binding Cards}" SelectedItem="{Binding SelectedCard}">
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="core:Card">
-                        <StackPanel>
-                            <TextBlock Text="{Binding Id}" FontWeight="Bold" FontSize="14"/>
-                            <TextBlock Text="{Binding Name}" Foreground="Gray" FontSize="12"/>
-                        </StackPanel>
+                        <Grid ColumnDefinitions="*, Auto, Auto" VerticalAlignment="Center">
+                            
+                            <!-- ID i Nazwa -->
+                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Id}" FontWeight="Bold" FontSize="14"/>
+                                <TextBlock Text="{Binding Name}" Foreground="Gray" FontSize="12"/>
+                            </StackPanel>
+                            
+                            <!-- Przycisk Kopiuj -->
+                            <Button Grid.Column="1" 
+                                    Content="📄" 
+                                    ToolTip.Tip="Kopiuj kartę"
+                                    Command="{Binding $parent[UserControl].DataContext.DuplicateCardCommand}"
+                                    CommandParameter="{Binding}"
+                                    Background="Transparent" 
+                                    Padding="8,4" Margin="4,0"/>
+                                    
+                            <!-- Przycisk Usuń -->
+                            <Button Grid.Column="2" 
+                                    Content="🗑️" 
+                                    ToolTip.Tip="Usuń kartę"
+                                    Command="{Binding $parent[UserControl].DataContext.DeleteCardCommand}"
+                                    CommandParameter="{Binding}"
+                                    Background="Transparent" 
+                                    Foreground="Red"
+                                    Padding="8,4" Margin="0"/>
+                        </Grid>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>

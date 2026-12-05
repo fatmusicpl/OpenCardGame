@@ -1,9 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
+using Avalonia.Controls;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using OpenCardGame.CardMaker.Services;
+using OpenCardGame.CardMaker.Views;
 using OpenCardGame.Core;
 
 namespace OpenCardGame.CardMaker.ViewModels;
@@ -15,6 +20,9 @@ public record ColorOption(string Name, string Hex);
 
 public partial class MainWindowViewModel : ViewModelBase
 {
+    private readonly CardStorageService _storageService = new();
+    private readonly PdfExportService _pdfExportService = new();
+
     [ObservableProperty] private ObservableCollection<Card> _cards;
     [ObservableProperty] private Card? _selectedCard;
 
@@ -46,6 +54,22 @@ public partial class MainWindowViewModel : ViewModelBase
     public IReadOnlyList<TerrainType> TerrainTypes { get; } = Enum.GetValues<TerrainType>();
     public IReadOnlyList<BackgroundOption> BackgroundOptions { get; } = Enum.GetValues<BackgroundOption>();
     public IReadOnlyList<CardType> CardTypes { get; } = Enum.GetValues<CardType>();
+
+    // Metoda pomocnicza do tworzenia kontrolki dla danej karty
+    private Control CreateCardPreview(Card card)
+    {
+        // Tworzymy nowy widok podglądu i ustawiamy mu DataContext na tymczasowy ViewModel
+        // Aby nie mieszać z aktualnym stanem, tworzymy "kopię" ViewModelu dla tej jednej karty.
+        // W uproszczeniu, jeśli CardPreviewView wiąże się z MainWindowViewModel,
+        // musimy tymczasowo podmienić SelectedCard.
+        // Lepszym rozwiązaniem jest stworzenie lekkiego, dedykowanego widoku tylko do druku.
+
+        var preview = new CardPreviewView();
+        // Ustawiamy kontekst danych na obiekt, który ma właściwość SelectedCard wskazującą na naszą kartę.
+        // W tym celu możemy użyć anonimowego obiektu lub stworzyć prosty wrapper.
+        preview.DataContext = new { SelectedCard = card }; // To może wymagać dostosowania bindingu w XAML
+        return preview;
+    }
 
     public IReadOnlyList<string> AvailableColors { get; } = new List<string>
     {
@@ -83,8 +107,89 @@ public partial class MainWindowViewModel : ViewModelBase
 
     public MainWindowViewModel()
     {
-        Cards = new ObservableCollection<Card>();
+        var savedCards = _storageService.Load();
+        Cards = new ObservableCollection<Card>(savedCards);
+
         SelectedSetCode = SetCodes.FirstOrDefault();
+
+        // Jeśli wczytano karty, zaznacz pierwszą
+        if (Cards.Count > 0)
+            SelectedCard = Cards[0];
+    }
+
+    [RelayCommand]
+    public void SaveCards()
+    {
+        _storageService.Save(Cards);
+    }
+
+    // Komenda eksportu
+    [RelayCommand]
+    private async Task ExportToPdf()
+    {
+        if (Cards.Count == 0) return;
+
+        // Dla uproszczenia zapisujemy na Pulpit
+        string desktopPath = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
+        string filePath = Path.Combine(desktopPath, "OpenCardGame_Wydruk.pdf");
+
+        await _pdfExportService.ExportCardsToPdfAsync(filePath, Cards);
+
+        Console.WriteLine($"Wyeksportowano do: {filePath}");
+    }
+
+    [RelayCommand]
+    private void DeleteCard(Card? card)
+    {
+        if (card == null) return;
+
+        Cards.Remove(card);
+
+        // Jeśli usunęliśmy aktualnie zaznaczoną kartę, zaznacz pierwszą z listy (lub null)
+        if (SelectedCard == card)
+        {
+            SelectedCard = Cards.FirstOrDefault();
+            ClearSelection();
+        }
+    }
+
+    [RelayCommand]
+    private void DuplicateCard(Card? card)
+    {
+        if (card == null) return;
+
+        // Głębokie kopiowanie obiektu przy użyciu JSON (wykorzystuje nasze atrybuty JsonPolymorphic)
+        var json = System.Text.Json.JsonSerializer.Serialize(card);
+        var clonedCard = System.Text.Json.JsonSerializer.Deserialize<Card>(json);
+
+        if (clonedCard != null)
+        {
+            // Wyciągamy prefix z ID oryginalnej karty (np. "Base2027.")
+            string prefix = "";
+            if (card.Id.Contains('.'))
+                prefix = card.Id.Substring(0, card.Id.LastIndexOf('.') + 1);
+            else if (!string.IsNullOrEmpty(SelectedSetCode))
+                prefix = $"{SelectedSetCode}.";
+
+            // Znajdujemy najwyższy numer dla tego prefiksu, aby uniknąć duplikatów ID
+            int maxNumber = 0;
+            foreach (var c in Cards)
+            {
+                if (c.Id.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+                {
+                    string numberPart = c.Id.Substring(prefix.Length);
+                    if (int.TryParse(numberPart, out int num) && num > maxNumber)
+                        maxNumber = num;
+                }
+            }
+
+            clonedCard.Id = $"{prefix}{maxNumber + 1:0000}";
+            clonedCard.Name = clonedCard.Name + " (Kopia)";
+
+            Cards.Add(clonedCard);
+            SelectedCard = clonedCard;
+            ClearSelection();
+        }
     }
 
     public bool IsElementSelected(CardElement element) => element switch

@@ -94,7 +94,8 @@
                     <Thumb.Template>
                         <ControlTemplate>
                             <Grid>
-                                <Border Background="#33000000" CornerRadius="8" Padding="5">
+                                <!-- Zmieniono tło na Transparent -->
+                                <Border Background="Transparent" CornerRadius="8" Padding="5">
                                     <TextBlock Text="{Binding SelectedCard.Name}" 
                                                Foreground="{Binding SelectedCard.NameColor, Converter={StaticResource HexToBrushConverter}}"
                                                FontFamily="{Binding SelectedCard.NameFont, Converter={StaticResource FontFamilyConverter}}" 
@@ -116,7 +117,8 @@
                     <Thumb.Template>
                         <ControlTemplate>
                             <Grid>
-                                <Border Background="#AA000000" CornerRadius="4" Padding="2">
+                                <!-- Zmieniono tło na Transparent -->
+                                <Border Background="Transparent" CornerRadius="4" Padding="2">
                                     <TextBlock Text="{Binding SelectedCard.Id}" 
                                                Foreground="{Binding SelectedCard.IdColor, Converter={StaticResource HexToBrushConverter}}"
                                                FontFamily="{Binding SelectedCard.IdFont, Converter={StaticResource FontFamilyConverter}}" 
@@ -138,7 +140,8 @@
                     <Thumb.Template>
                         <ControlTemplate>
                             <Grid>
-                                <Border Background="#DD000000" CornerRadius="8" Padding="10">
+                                <!-- Tutaj również możesz zmienić na Transparent, jeśli chcesz, aby stopka była "czysta" -->
+                                <Border Background="Transparent" CornerRadius="8" Padding="10">
                                     <StackPanel DataContext="{Binding SelectedCard}" x:DataType="core:TerrainCard">
                                         <TextBlock Text="{Binding TerrainType, StringFormat='Teren: {0}'}" Foreground="White" FontSize="12"/>
                                     </StackPanel>
