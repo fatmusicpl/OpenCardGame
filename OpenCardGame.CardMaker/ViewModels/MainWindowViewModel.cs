@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
@@ -10,6 +11,7 @@ using CommunityToolkit.Mvvm.Input;
 using OpenCardGame.CardMaker.Services;
 using OpenCardGame.CardMaker.Views;
 using OpenCardGame.Core;
+using OpenCardGame.Core.Models;
 
 namespace OpenCardGame.CardMaker.ViewModels;
 
@@ -54,6 +56,8 @@ public partial class MainWindowViewModel : ViewModelBase
     public IReadOnlyList<TerrainType> TerrainTypes { get; } = Enum.GetValues<TerrainType>();
     public IReadOnlyList<BackgroundOption> BackgroundOptions { get; } = Enum.GetValues<BackgroundOption>();
     public IReadOnlyList<CardType> CardTypes { get; } = Enum.GetValues<CardType>();
+    [ObservableProperty] private string? _selectedBackgroundToAdd;
+
 
     // Metoda pomocnicza do tworzenia kontrolki dla danej karty
     private Control CreateCardPreview(Card card)
@@ -93,6 +97,43 @@ public partial class MainWindowViewModel : ViewModelBase
         "None", "Neutral1.png",  // Wpisz nazwy swoich plików
     };
 
+    public IReadOnlyList<string> AvailableBackgrounds { get; } = new List<string>
+    {
+        "None",
+        "background1.png",
+        "background2.png",
+        "background3.png",
+        "background4.png",
+    };
+
+    [ObservableProperty] private BackgroundLayer? _selectedBackgroundLayer;
+
+    [RelayCommand]
+    private void AddBackground()
+    {
+        if (!string.IsNullOrEmpty(SelectedBackgroundToAdd) && SelectedCard != null)
+        {
+            int newZIndex = SelectedCard.BackgroundLayers.Any()
+                ? SelectedCard.BackgroundLayers.Max(l => l.ZIndex) + 1
+                : 0;
+
+            var newLayer = new BackgroundLayer(SelectedBackgroundToAdd) { ZIndex = newZIndex };
+            SelectedCard.BackgroundLayers.Add(newLayer);
+
+            // Automatycznie zaznacz nowo dodaną warstwę (jeśli masz taką właściwość)
+            SelectedBackgroundLayer = newLayer;
+        }
+    }
+
+    [RelayCommand]
+    private void RemoveBackground(BackgroundLayer layer)
+    {
+        if (layer != null && SelectedCard != null)
+        {
+            SelectedCard.BackgroundLayers.Remove(layer);
+            if (SelectedBackgroundLayer == layer) SelectedBackgroundLayer = null;
+        }
+    }
     [ObservableProperty] private bool _isTitleBoxSelected;
 
     public IReadOnlyList<string> AvailableFonts { get; } = new List<string>
@@ -122,6 +163,7 @@ public partial class MainWindowViewModel : ViewModelBase
     {
         _storageService.Save(Cards);
     }
+
 
     // Komenda eksportu
     [RelayCommand]

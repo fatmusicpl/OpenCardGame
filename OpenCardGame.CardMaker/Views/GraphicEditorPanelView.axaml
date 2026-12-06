@@ -22,6 +22,62 @@
                 <StackPanel Spacing="15" HorizontalAlignment="Stretch">
                     <TextBlock Text="Tło podglądu:" FontWeight="Bold"/>
                     <ComboBox ItemsSource="{Binding BackgroundOptions}" SelectedItem="{Binding SelectedCard.BackgroundOption}" HorizontalAlignment="Stretch"/>
+
+                    <!-- NOWA SEKCJA: Wiele obrazków tła -->
+                    <TextBlock Text="Obrazy tła (warstwy):" FontWeight="SemiBold" Margin="0,15,0,5"/>
+
+                    <!-- Wybór i dodawanie -->
+                    <Grid ColumnDefinitions="*, Auto" Margin="0,0,0,5">
+                        <ComboBox Grid.Column="0" 
+                                  ItemsSource="{Binding AvailableBackgrounds}" 
+                                  SelectedItem="{Binding SelectedBackgroundToAdd}" 
+                                  HorizontalAlignment="Stretch" />
+                        <Button Grid.Column="1" 
+                                Content="Dodaj" 
+                                Command="{Binding AddBackgroundCommand}" 
+                                Margin="5,0,0,0" 
+                                Padding="10,2" />
+                    </Grid>
+
+                    <!-- Lista warstw (zamiast ItemsControl) -->
+                    <ListBox ItemsSource="{Binding SelectedCard.BackgroundLayers}" 
+                             SelectedItem="{Binding SelectedBackgroundLayer}"
+                             Height="100" Margin="0,0,0,10">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <TextBlock Text="{Binding ImagePath}" VerticalAlignment="Center" />
+                                    <!-- Przycisk usuwania (przekazuje cały obiekt jako parametr) -->
+                                    <Button Grid.Column="1" Content="X" Foreground="Red" Background="Transparent" BorderThickness="0"
+                                            Command="{Binding $parent[UserControl].((vm:MainWindowViewModel)DataContext).RemoveBackgroundCommand}" 
+                                            CommandParameter="{Binding}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <!-- PANEL EDYCJI WARSTWY (widoczny tylko gdy coś zaznaczono) -->
+                    <StackPanel IsVisible="{Binding SelectedBackgroundLayer, Converter={x:Static ObjectConverters.IsNotNull}}">
+                        <TextBlock Text="Edycja zaznaczonej warstwy:" FontWeight="Bold" Margin="0,5"/>
+    
+                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto" Margin="0,5">
+                            <!-- X i Y -->
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="X:"/>
+                            <NumericUpDown Grid.Row="0" Grid.Column="0" Margin="20,0,5,0" Value="{Binding SelectedBackgroundLayer.X}" Increment="5"/>
+                            <TextBlock Grid.Row="0" Grid.Column="1" Text="Y:"/>
+                            <NumericUpDown Grid.Row="0" Grid.Column="1" Margin="20,0,0,0" Value="{Binding SelectedBackgroundLayer.Y}" Increment="5"/>
+
+                            <!-- Szerokość i Wysokość -->
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Szer.:" Margin="0,5,0,0"/>
+                            <NumericUpDown Grid.Row="1" Grid.Column="0" Margin="40,5,5,0" Value="{Binding SelectedBackgroundLayer.Width}" Increment="10"/>
+                            <TextBlock Grid.Row="1" Grid.Column="1" Text="Wys.:" Margin="0,5,0,0"/>
+                            <NumericUpDown Grid.Row="1" Grid.Column="1" Margin="40,5,0,0" Value="{Binding SelectedBackgroundLayer.Height}" Increment="10"/>
+
+                            <!-- Z-Index -->
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Z-Index:" Margin="0,5,0,0"/>
+                            <NumericUpDown Grid.Row="2" Grid.Column="0" Margin="60,5,5,0" Value="{Binding SelectedBackgroundLayer.ZIndex}" Increment="1"/>
+                        </Grid>
+                    </StackPanel>
                     
                     <Separator Margin="0,5"/>
                     <TextBlock Text="Ramka karty:" FontWeight="Bold"/>

@@ -1,6 +1,8 @@
-﻿using System.ComponentModel;
+﻿using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization;
+using OpenCardGame.Core.Models;
 
 namespace OpenCardGame.Core;
 
@@ -85,6 +87,8 @@ public abstract class Card : INotifyPropertyChanged
     private string _idColor = "#D3D3D3"; // Domyślnie jasnoszary
     public string IdColor { get => _idColor; set { if (_idColor != value) { _idColor = value; OnPropertyChanged(); } } }
 
+    // Upewnij się, że masz using System.Collections.ObjectModel;
+    public ObservableCollection<BackgroundLayer> BackgroundLayers { get; set; } = new();
 
     public string Id
     {

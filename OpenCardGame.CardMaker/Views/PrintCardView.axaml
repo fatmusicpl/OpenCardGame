@@ -8,7 +8,7 @@
     <Border Background="{Binding BackgroundOption, Converter={StaticResource BgConverter}}" 
             CornerRadius="15" BorderBrush="Black" BorderThickness="2">
         
-        <Canvas>
+        <Canvas x:Name="PrintCanvas">
             <!-- RAMKA -->
             <Image Canvas.Left="{Binding FrameX}" Canvas.Top="{Binding FrameY}"
                    Width="{Binding FrameWidth}" Height="{Binding FrameHeight}"

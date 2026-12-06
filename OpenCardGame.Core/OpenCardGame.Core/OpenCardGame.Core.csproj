@@ -7,6 +7,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Assets\Backgrounds\background1.png" />
+    <None Remove="Assets\Backgrounds\background2.png" />
+    <None Remove="Assets\Backgrounds\background3.png" />
+    <None Remove="Assets\Backgrounds\background4.png" />
     <None Remove="Assets\Factions\BLUE.png" />
     <None Remove="Assets\Factions\GREEN.png" />
     <None Remove="Assets\Factions\NEUTRAL.png" />
@@ -22,6 +26,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="Assets\Backgrounds\background1.png" />
+    <EmbeddedResource Include="Assets\Backgrounds\background2.png" />
+    <EmbeddedResource Include="Assets\Backgrounds\background3.png" />
+    <EmbeddedResource Include="Assets\Backgrounds\background4.png" />
     <EmbeddedResource Include="Assets\CardBorders\Neutral1.png" />
     <EmbeddedResource Include="Assets\CardBorders\Neutral2.png" />
     <EmbeddedResource Include="Assets\CardBorders\Neutral3.png" />

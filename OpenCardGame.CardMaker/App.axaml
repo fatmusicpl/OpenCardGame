@@ -15,6 +15,7 @@
         <local:FrameToImageConverter x:Key="FrameImgConverter"/>
         <local:TitleBoxToImageConverter x:Key="TitleBoxImgConverter"/>
         <local:HexToBrushConverter x:Key="HexToBrushConverter"/>
+        <local:BackgroundNameToBitmapConverter x:Key="BackgroundNameToBitmapConverter"/>
     </Application.Resources>
     
     <Application.Styles>
