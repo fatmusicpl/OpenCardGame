@@ -143,6 +143,69 @@ public abstract class Card : INotifyPropertyChanged
     private int _idZIndex = 10;
     public int IdZIndex { get => _idZIndex; set { if (_idZIndex != value) { _idZIndex = value; OnPropertyChanged(); } } }
 
+    // --- WŁAŚCIWOŚCI IKONY KOSZTU (INITIATIVE) ---
+    private const double CostAspectRatio = 259.0 / 333.0; // dopasuj, jeśli proporcje są inne
+    private bool _isUpdatingCostSize = false;
+
+    private double _costX = 10;
+    public double CostX
+    {
+        get => _costX;
+        set { if (_costX != value) { _costX = value; OnPropertyChanged(); } }
+    }
+
+    private double _costY = 300;
+    public double CostY
+    {
+        get => _costY;
+        set { if (_costY != value) { _costY = value; OnPropertyChanged(); } }
+    }
+
+    private double _costWidth = 50;
+    public double CostWidth
+    {
+        get => _costWidth;
+        set
+        {
+            if (_isUpdatingCostSize) return;
+            if (System.Math.Abs(_costWidth - value) > 0.01)
+            {
+                _isUpdatingCostSize = true;
+                _costWidth = value;
+                _costHeight = value / CostAspectRatio;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(CostHeight));
+                _isUpdatingCostSize = false;
+            }
+        }
+    }
+
+    private double _costHeight = 52;
+    public double CostHeight
+    {
+        get => _costHeight;
+        set
+        {
+            if (_isUpdatingCostSize) return;
+            if (System.Math.Abs(_costHeight - value) > 0.01)
+            {
+                _isUpdatingCostSize = true;
+                _costHeight = value;
+                _costWidth = value * CostAspectRatio;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(CostWidth));
+                _isUpdatingCostSize = false;
+            }
+        }
+    }
+
+    private int _costZIndex = 6;
+    public int CostZIndex
+    {
+        get => _costZIndex;
+        set { if (_costZIndex != value) { _costZIndex = value; OnPropertyChanged(); } }
+    }
+
     // --- WŁAŚCIWOŚCI GRAFIKI (ART) ---
     private double _artX = 15;
     public double ArtX { get => _artX; set { if (_artX != value) { _artX = value; OnPropertyChanged(); } } }

@@ -22,6 +22,20 @@
     <None Remove="Assets\Icons\Attributes\MaxWorkers4.png" />
     <None Remove="Assets\Icons\Attributes\MaxWorkers5.png" />
     <None Remove="Assets\Icons\Attributes\MaxWorkers6.png" />
+    <None Remove="Assets\Icons\Costs\initiative1.png" />
+    <None Remove="Assets\Icons\Costs\initiative10.png" />
+    <None Remove="Assets\Icons\Costs\initiative11.png" />
+    <None Remove="Assets\Icons\Costs\initiative12.png" />
+    <None Remove="Assets\Icons\Costs\initiative15.png" />
+    <None Remove="Assets\Icons\Costs\initiative17.png" />
+    <None Remove="Assets\Icons\Costs\initiative2.png" />
+    <None Remove="Assets\Icons\Costs\initiative20.png" />
+    <None Remove="Assets\Icons\Costs\initiative23.png" />
+    <None Remove="Assets\Icons\Costs\initiative3.png" />
+    <None Remove="Assets\Icons\Costs\initiative4.png" />
+    <None Remove="Assets\Icons\Costs\initiative5.png" />
+    <None Remove="Assets\Icons\Costs\initiative6.png" />
+    <None Remove="Assets\Icons\Costs\initiative8.png" />
     <None Remove="Assets\TitleBoxes\Neutral1.png" />
   </ItemGroup>
 
@@ -44,6 +58,20 @@
     <EmbeddedResource Include="Assets\Icons\Attributes\MaxWorkers4.png" />
     <EmbeddedResource Include="Assets\Icons\Attributes\MaxWorkers5.png" />
     <EmbeddedResource Include="Assets\Icons\Attributes\MaxWorkers6.png" />
+    <EmbeddedResource Include="Assets\Icons\Costs\initiative1.png" />
+    <EmbeddedResource Include="Assets\Icons\Costs\initiative10.png" />
+    <EmbeddedResource Include="Assets\Icons\Costs\initiative11.png" />
+    <EmbeddedResource Include="Assets\Icons\Costs\initiative12.png" />
+    <EmbeddedResource Include="Assets\Icons\Costs\initiative15.png" />
+    <EmbeddedResource Include="Assets\Icons\Costs\initiative17.png" />
+    <EmbeddedResource Include="Assets\Icons\Costs\initiative2.png" />
+    <EmbeddedResource Include="Assets\Icons\Costs\initiative20.png" />
+    <EmbeddedResource Include="Assets\Icons\Costs\initiative23.png" />
+    <EmbeddedResource Include="Assets\Icons\Costs\initiative3.png" />
+    <EmbeddedResource Include="Assets\Icons\Costs\initiative4.png" />
+    <EmbeddedResource Include="Assets\Icons\Costs\initiative5.png" />
+    <EmbeddedResource Include="Assets\Icons\Costs\initiative6.png" />
+    <EmbeddedResource Include="Assets\Icons\Costs\initiative8.png" />
     <EmbeddedResource Include="Assets\TitleBoxes\Neutral1.png" />
   </ItemGroup>
 

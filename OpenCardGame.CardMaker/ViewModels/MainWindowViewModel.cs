@@ -15,7 +15,7 @@ using OpenCardGame.Core.Models;
 
 namespace OpenCardGame.CardMaker.ViewModels;
 
-public enum CardElement { None, Name, Id, Art, Footer, Faction, MaxWorkersIcon, Frame, TitleBox }
+public enum CardElement { None, Name, Id, Art, Footer, Faction, MaxWorkersIcon, Frame, TitleBox, InitiativeCostIcon }
 
 public record ColorOption(string Name, string Hex);
 
@@ -47,6 +47,8 @@ public partial class MainWindowViewModel : ViewModelBase
     [ObservableProperty] private bool _isFactionSelected;
     [ObservableProperty] private bool _isMaxWorkersIconSelected;
     [ObservableProperty] private bool _isFrameSelected;
+    [ObservableProperty] private bool _isInitiativeCostIconSelected;
+
 
     public ObservableCollection<string> SetCodes { get; } = new() { "Base2027", "Ext2027" };
     [ObservableProperty] private string? _selectedSetCode;
@@ -243,6 +245,8 @@ public partial class MainWindowViewModel : ViewModelBase
         CardElement.Faction => IsFactionSelected,
         CardElement.MaxWorkersIcon => IsMaxWorkersIconSelected,
         CardElement.Frame => IsFrameSelected,
+        CardElement.InitiativeCostIcon => IsInitiativeCostIconSelected,
+
         _ => false
     };
 
@@ -257,6 +261,7 @@ public partial class MainWindowViewModel : ViewModelBase
             IsFactionSelected = false;
             IsMaxWorkersIconSelected = false;
             IsFrameSelected = false;
+            IsInitiativeCostIconSelected = false;
         }
 
         switch (element)
@@ -268,6 +273,7 @@ public partial class MainWindowViewModel : ViewModelBase
             case CardElement.Faction: IsFactionSelected = !IsFactionSelected || !isShiftPressed; break;
             case CardElement.MaxWorkersIcon: IsMaxWorkersIconSelected = !IsMaxWorkersIconSelected || !isShiftPressed; break;
             case CardElement.Frame: IsFrameSelected = !IsFrameSelected || !isShiftPressed; break;
+            case CardElement.InitiativeCostIcon: IsInitiativeCostIconSelected = !IsInitiativeCostIconSelected || !isShiftPressed; break;
         }
     }
 
@@ -280,6 +286,7 @@ public partial class MainWindowViewModel : ViewModelBase
         IsFactionSelected = false;
         IsMaxWorkersIconSelected = false;
         IsFrameSelected = false;
+        IsInitiativeCostIconSelected = false;
     }
 
     [RelayCommand]

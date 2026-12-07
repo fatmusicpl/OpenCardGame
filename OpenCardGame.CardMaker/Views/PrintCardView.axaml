@@ -42,6 +42,12 @@
                        Source="{Binding MaxWorkers, Converter={StaticResource MaxWorkersImgConverter}}" Stretch="Fill" />
             </Panel>
 
+            <!-- KOSZT INICJATYWY -->
+            <Image Canvas.Left="{Binding CostX}" Canvas.Top="{Binding CostY}"
+                   Width="{Binding CostWidth}" Height="{Binding CostHeight}"
+                   ZIndex="{Binding CostZIndex}"
+                   Source="{Binding Cost.Initiative, Converter={StaticResource CostImgConverter}}" Stretch="Fill" />
+
             <!-- NAZWA KARTY (Użyto Border, aby idealnie odwzorować Padding z edytora) -->
             <Border Canvas.Left="{Binding NameX}" Canvas.Top="{Binding NameY}"
                     Width="220" Height="35" ZIndex="{Binding NameZIndex}"

@@ -90,6 +90,21 @@
                     </Thumb.Template>
                 </Thumb>
 
+                <!-- IKONA KOSZTU INICJATYWY -->
+                <Thumb Canvas.Left="{Binding SelectedCard.CostX}" Canvas.Top="{Binding SelectedCard.CostY}"
+                       Width="{Binding SelectedCard.CostWidth}" Height="{Binding SelectedCard.CostHeight}"
+                       ZIndex="{Binding SelectedCard.CostZIndex}"
+                       DragDelta="InitiativeCostThumb_DragDelta" Tapped="InitiativeCostThumb_Tapped" Cursor="SizeAll">
+                    <Thumb.Template>
+                        <ControlTemplate>
+                            <Grid>
+                                <Image Source="{Binding SelectedCard.Cost.Initiative, Converter={StaticResource CostImgConverter}}" Stretch="Fill" />
+                                <Border BorderThickness="2" BorderBrush="Goldenrod" Background="Transparent" IsVisible="{Binding $parent[UserControl].DataContext.IsInitiativeCostIconSelected}" />
+                            </Grid>
+                        </ControlTemplate>
+                    </Thumb.Template>
+                </Thumb>
+
                 <!-- NAZWA KARTY -->
                 <Thumb Canvas.Left="{Binding SelectedCard.NameX}" Canvas.Top="{Binding SelectedCard.NameY}"
                        Width="220" Height="35" ZIndex="{Binding SelectedCard.NameZIndex}"
