@@ -12,8 +12,67 @@ namespace OpenCardGame.Core;
 [JsonDerivedType(typeof(BuildingCard), "building")]
 [JsonDerivedType(typeof(WeaponCard), "weapon")]
 [JsonDerivedType(typeof(WarriorCard), "warrior")]
+
+
 public abstract class Card : INotifyPropertyChanged
 {
+    // --- WŁAŚCIWOŚCI PRODUKCJI (ZASOBÓW) ---
+    private ProductionType _productionType = ProductionType.None;
+    public ProductionType ProductionType
+    {
+        get => _productionType;
+        set { if (_productionType != value) { _productionType = value; OnPropertyChanged(); } }
+    }
+
+    private const double ProductionAspectRatio = 1.0584; // Dopasuj, jeśli ikony nie są kwadratowe
+    private bool _isUpdatingProductionSize = false;
+
+    private double _productionX = 150;
+    public double ProductionX { get => _productionX; set { if (_productionX != value) { _productionX = value; OnPropertyChanged(); } } }
+
+    private double _productionY = 350;
+    public double ProductionY { get => _productionY; set { if (_productionY != value) { _productionY = value; OnPropertyChanged(); } } }
+
+    private double _productionWidth = 60;
+    public double ProductionWidth
+    {
+        get => _productionWidth;
+        set
+        {
+            if (_isUpdatingProductionSize) return;
+            if (System.Math.Abs(_productionWidth - value) > 0.01)
+            {
+                _isUpdatingProductionSize = true;
+                _productionWidth = value;
+                _productionHeight = value / ProductionAspectRatio;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(ProductionHeight));
+                _isUpdatingProductionSize = false;
+            }
+        }
+    }
+
+    private double _productionHeight = 60;
+    public double ProductionHeight
+    {
+        get => _productionHeight;
+        set
+        {
+            if (_isUpdatingProductionSize) return;
+            if (System.Math.Abs(_productionHeight - value) > 0.01)
+            {
+                _isUpdatingProductionSize = true;
+                _productionHeight = value;
+                _productionWidth = value * ProductionAspectRatio;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(ProductionWidth));
+                _isUpdatingProductionSize = false;
+            }
+        }
+    }
+
+    private int _productionZIndex = 7;
+    public int ProductionZIndex { get => _productionZIndex; set { if (_productionZIndex != value) { _productionZIndex = value; OnPropertyChanged(); } } }
     // --- WŁAŚCIWOŚCI TŁA NAZWY (TITLE BOX) ---
     private string _titleBoxName = "None";
     public string TitleBoxName { get => _titleBoxName; set { if (_titleBoxName != value) { _titleBoxName = value; OnPropertyChanged(); } } }
@@ -421,4 +480,11 @@ public sealed class Conversion
     public int InputAmount { get; set; } = 1;
     public ResourceType Output { get; set; }
     public int OutputPerWorker { get; set; } = 1;
+}
+
+public enum ProductionType
+{
+    None,
+    Food5,
+    Food4Initiative2
 }

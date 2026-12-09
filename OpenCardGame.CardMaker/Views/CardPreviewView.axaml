@@ -149,6 +149,21 @@
                     </Thumb.Template>
                 </Thumb>
 
+                <!-- IKONA PRODUKCJI -->
+                <Thumb Canvas.Left="{Binding SelectedCard.ProductionX}" Canvas.Top="{Binding SelectedCard.ProductionY}"
+                       Width="{Binding SelectedCard.ProductionWidth}" Height="{Binding SelectedCard.ProductionHeight}"
+                       ZIndex="{Binding SelectedCard.ProductionZIndex}"
+                       DragDelta="ProductionThumb_DragDelta" Tapped="ProductionThumb_Tapped" Cursor="SizeAll">
+                    <Thumb.Template>
+                        <ControlTemplate>
+                            <Grid>
+                                <Image Source="{Binding SelectedCard.ProductionType, Converter={StaticResource ProductionImgConverter}}" Stretch="Fill" />
+                                <Border BorderThickness="2" BorderBrush="Goldenrod" Background="Transparent" IsVisible="{Binding $parent[UserControl].DataContext.IsProductionIconSelected}" />
+                            </Grid>
+                        </ControlTemplate>
+                    </Thumb.Template>
+                </Thumb>
+
                 <!-- STOPKA KARTY -->
                 <Thumb Canvas.Left="{Binding SelectedCard.FooterX}" Canvas.Top="{Binding SelectedCard.FooterY}"
                        Width="230" Height="80" ZIndex="{Binding SelectedCard.FooterZIndex}"

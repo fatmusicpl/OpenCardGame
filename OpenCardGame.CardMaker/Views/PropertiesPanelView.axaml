@@ -41,6 +41,14 @@
                         <TextBlock Text="Maks. Robotników:" FontWeight="Bold"/>
                         <NumericUpDown Value="{Binding MaxWorkers}" Minimum="2" Maximum="6" Increment="1" FormatString="0"/>
                     </StackPanel>
+                    <StackPanel IsVisible="{Binding IsTerrainCardSelected}">
+                    <TextBlock Text="Produkcja:" FontWeight="SemiBold" Margin="0,10,0,5"/>
+                    <ComboBox ItemsSource="{Binding AvailableProductions}" 
+                              DisplayMemberBinding="{Binding DisplayName}"
+                              SelectedValueBinding="{Binding Type}"
+                              SelectedValue="{Binding SelectedCard.ProductionType}"
+                              HorizontalAlignment="Stretch"/>
+                </StackPanel>
                 </StackPanel>
             </ScrollViewer>
         </Expander>

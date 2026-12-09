@@ -259,6 +259,11 @@ public partial class CardPreviewView : UserControl
             vm.SelectedCard.CostX += delta.X;
             vm.SelectedCard.CostY += delta.Y;
         }
+        if (vm.IsProductionIconSelected)
+        {
+            vm.SelectedCard.ProductionX += delta.X;
+            vm.SelectedCard.ProductionY += delta.Y;
+        }
     }
 
     private void FrameThumb_DragDelta(object? sender, VectorEventArgs e) =>
@@ -290,4 +295,10 @@ public partial class CardPreviewView : UserControl
 
     private void InitiativeCostThumb_Tapped(object? sender, TappedEventArgs e) =>
         Element_Tapped(sender, e, CardElement.InitiativeCostIcon);
+
+    private void ProductionThumb_DragDelta(object? sender, VectorEventArgs e) =>
+        Element_DragDelta(e.Vector, CardElement.ProductionIcon);
+
+    private void ProductionThumb_Tapped(object? sender, TappedEventArgs e) =>
+        Element_Tapped(sender, e, CardElement.ProductionIcon);
 }

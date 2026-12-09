@@ -17,6 +17,8 @@
         <local:HexToBrushConverter x:Key="HexToBrushConverter"/>
         <local:BackgroundNameToBitmapConverter x:Key="BackgroundNameToBitmapConverter"/>
         <local:CostToImageConverter x:Key="CostImgConverter"/>
+        <local:ProductionTypeToImageConverter x:Key="ProductionImgConverter"/>
+
     </Application.Resources>
     
     <Application.Styles>

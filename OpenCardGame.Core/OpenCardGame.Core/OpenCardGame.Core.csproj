@@ -36,6 +36,8 @@
     <None Remove="Assets\Icons\Costs\initiative5.png" />
     <None Remove="Assets\Icons\Costs\initiative6.png" />
     <None Remove="Assets\Icons\Costs\initiative8.png" />
+    <None Remove="Assets\Production\food4initiative2.png" />
+    <None Remove="Assets\Production\food5.png" />
     <None Remove="Assets\TitleBoxes\Neutral1.png" />
   </ItemGroup>
 
@@ -72,6 +74,8 @@
     <EmbeddedResource Include="Assets\Icons\Costs\initiative5.png" />
     <EmbeddedResource Include="Assets\Icons\Costs\initiative6.png" />
     <EmbeddedResource Include="Assets\Icons\Costs\initiative8.png" />
+    <EmbeddedResource Include="Assets\Production\food4initiative2.png" />
+    <EmbeddedResource Include="Assets\Production\food5.png" />
     <EmbeddedResource Include="Assets\TitleBoxes\Neutral1.png" />
   </ItemGroup>
 

@@ -20,34 +20,22 @@
             
             <ScrollViewer HorizontalAlignment="Stretch" HorizontalScrollBarVisibility="Disabled">
                 <StackPanel Spacing="15" HorizontalAlignment="Stretch">
+                    
+                    <!-- ================= TŁO PODGLĄDU ================= -->
                     <TextBlock Text="Tło podglądu:" FontWeight="Bold"/>
                     <ComboBox ItemsSource="{Binding BackgroundOptions}" SelectedItem="{Binding SelectedCard.BackgroundOption}" HorizontalAlignment="Stretch"/>
 
-                    <!-- NOWA SEKCJA: Wiele obrazków tła -->
-                    <TextBlock Text="Obrazy tła (warstwy):" FontWeight="SemiBold" Margin="0,15,0,5"/>
-
-                    <!-- Wybór i dodawanie -->
+                    <!-- ================= WIELE OBRAZKÓW TŁA ================= -->
+                    <TextBlock Text="Obrazy tła (warstwy):" FontWeight="Bold" Margin="0,5,0,0"/>
                     <Grid ColumnDefinitions="*, Auto" Margin="0,0,0,5">
-                        <ComboBox Grid.Column="0" 
-                                  ItemsSource="{Binding AvailableBackgrounds}" 
-                                  SelectedItem="{Binding SelectedBackgroundToAdd}" 
-                                  HorizontalAlignment="Stretch" />
-                        <Button Grid.Column="1" 
-                                Content="Dodaj" 
-                                Command="{Binding AddBackgroundCommand}" 
-                                Margin="5,0,0,0" 
-                                Padding="10,2" />
+                        <ComboBox Grid.Column="0" ItemsSource="{Binding AvailableBackgrounds}" SelectedItem="{Binding SelectedBackgroundToAdd}" HorizontalAlignment="Stretch" />
+                        <Button Grid.Column="1" Content="Dodaj" Command="{Binding AddBackgroundCommand}" Margin="5,0,0,0" Padding="10,2" />
                     </Grid>
-
-                    <!-- Lista warstw (zamiast ItemsControl) -->
-                    <ListBox ItemsSource="{Binding SelectedCard.BackgroundLayers}" 
-                             SelectedItem="{Binding SelectedBackgroundLayer}"
-                             Height="100" Margin="0,0,0,10">
+                    <ListBox ItemsSource="{Binding SelectedCard.BackgroundLayers}" SelectedItem="{Binding SelectedBackgroundLayer}" Height="100" Margin="0,0,0,5">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <Grid ColumnDefinitions="*, Auto">
                                     <TextBlock Text="{Binding ImagePath}" VerticalAlignment="Center" />
-                                    <!-- Przycisk usuwania (przekazuje cały obiekt jako parametr) -->
                                     <Button Grid.Column="1" Content="X" Foreground="Red" Background="Transparent" BorderThickness="0"
                                             Command="{Binding $parent[UserControl].((vm:MainWindowViewModel)DataContext).RemoveBackgroundCommand}" 
                                             CommandParameter="{Binding}" />
@@ -55,60 +43,55 @@
                             </DataTemplate>
                         </ListBox.ItemTemplate>
                     </ListBox>
-
-                    <!-- PANEL EDYCJI WARSTWY (widoczny tylko gdy coś zaznaczono) -->
-                    <StackPanel IsVisible="{Binding SelectedBackgroundLayer, Converter={x:Static ObjectConverters.IsNotNull}}">
-                        <TextBlock Text="Edycja zaznaczonej warstwy:" FontWeight="Bold" Margin="0,5"/>
-    
-                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto" Margin="0,5">
-                            <!-- X i Y -->
-                            <TextBlock Grid.Row="0" Grid.Column="0" Text="X:"/>
-                            <NumericUpDown Grid.Row="0" Grid.Column="0" Margin="20,0,5,0" Value="{Binding SelectedBackgroundLayer.X}" Increment="5"/>
-                            <TextBlock Grid.Row="0" Grid.Column="1" Text="Y:"/>
-                            <NumericUpDown Grid.Row="0" Grid.Column="1" Margin="20,0,0,0" Value="{Binding SelectedBackgroundLayer.Y}" Increment="5"/>
-
-                            <!-- Szerokość i Wysokość -->
-                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Szer.:" Margin="0,5,0,0"/>
-                            <NumericUpDown Grid.Row="1" Grid.Column="0" Margin="40,5,5,0" Value="{Binding SelectedBackgroundLayer.Width}" Increment="10"/>
-                            <TextBlock Grid.Row="1" Grid.Column="1" Text="Wys.:" Margin="0,5,0,0"/>
-                            <NumericUpDown Grid.Row="1" Grid.Column="1" Margin="40,5,0,0" Value="{Binding SelectedBackgroundLayer.Height}" Increment="10"/>
-
-                            <!-- Z-Index -->
-                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Z-Index:" Margin="0,5,0,0"/>
-                            <NumericUpDown Grid.Row="2" Grid.Column="0" Margin="60,5,5,0" Value="{Binding SelectedBackgroundLayer.ZIndex}" Increment="1"/>
+                    
+                    <StackPanel IsVisible="{Binding SelectedBackgroundLayer, Converter={x:Static ObjectConverters.IsNotNull}}" Margin="0,0,0,10">
+                        <TextBlock Text="Edycja zaznaczonej warstwy:" FontWeight="SemiBold" Margin="0,5"/>
+                        <Grid ColumnDefinitions="*, *" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="5">
+                            <StackPanel Grid.Row="0" Grid.Column="0"><TextBlock Text="X:"/><NumericUpDown Value="{Binding SelectedBackgroundLayer.X}" Increment="5" FormatString="0"/></StackPanel>
+                            <StackPanel Grid.Row="0" Grid.Column="1"><TextBlock Text="Y:"/><NumericUpDown Value="{Binding SelectedBackgroundLayer.Y}" Increment="5" FormatString="0"/></StackPanel>
+                            <StackPanel Grid.Row="1" Grid.Column="0"><TextBlock Text="Szerokość:"/><NumericUpDown Value="{Binding SelectedBackgroundLayer.Width}" Increment="10" FormatString="0"/></StackPanel>
+                            <StackPanel Grid.Row="1" Grid.Column="1"><TextBlock Text="Wysokość:"/><NumericUpDown Value="{Binding SelectedBackgroundLayer.Height}" Increment="10" FormatString="0"/></StackPanel>
+                            <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"><TextBlock Text="Z-Index:"/><NumericUpDown Value="{Binding SelectedBackgroundLayer.ZIndex}" Increment="1" FormatString="0"/></StackPanel>
                         </Grid>
                     </StackPanel>
                     
                     <Separator Margin="0,5"/>
+
+                    <!-- ================= RAMKA KARTY ================= -->
                     <TextBlock Text="Ramka karty:" FontWeight="Bold"/>
                     <ComboBox ItemsSource="{Binding AvailableFrames}" SelectedItem="{Binding SelectedCard.FrameName}" HorizontalAlignment="Stretch"/>
                     <CheckBox Content="Zaznacz ramkę do edycji" IsChecked="{Binding IsFrameSelected}" FontWeight="SemiBold"/>
-                    <StackPanel IsVisible="{Binding IsFrameSelected}" Spacing="5">
-                        <Grid ColumnDefinitions="*, *" RowDefinitions="Auto, Auto" ColumnSpacing="10" RowSpacing="5">
-                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Szerokość:"/><NumericUpDown Grid.Row="1" Grid.Column="0" Value="{Binding SelectedCard.FrameWidth}" Minimum="10" Maximum="400" FormatString="0"/>
-                            <TextBlock Grid.Row="0" Grid.Column="1" Text="Wysokość:"/><NumericUpDown Grid.Row="1" Grid.Column="1" Value="{Binding SelectedCard.FrameHeight}" Minimum="10" Maximum="500" FormatString="0"/>
+                    <StackPanel IsVisible="{Binding IsFrameSelected}" Spacing="5" Margin="0,5,0,10">
+                        <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
+                            <StackPanel Grid.Column="0"><TextBlock Text="Szerokość:"/><NumericUpDown Value="{Binding SelectedCard.FrameWidth}" Minimum="10" Maximum="400" FormatString="0"/></StackPanel>
+                            <StackPanel Grid.Column="1"><TextBlock Text="Wysokość:"/><NumericUpDown Value="{Binding SelectedCard.FrameHeight}" Minimum="10" Maximum="500" FormatString="0"/></StackPanel>
                         </Grid>
+                        <TextBlock Text="Z-Index:"/>
                         <NumericUpDown Value="{Binding SelectedCard.FrameZIndex}" Minimum="0" Maximum="100" FormatString="0"/>
                     </StackPanel>
 
                     <Separator Margin="0,5"/>
+
+                    <!-- ================= TŁO NAZWY ================= -->
                     <TextBlock Text="Tło nazwy (Title Box):" FontWeight="Bold"/>
                     <ComboBox ItemsSource="{Binding AvailableTitleBoxes}" SelectedItem="{Binding SelectedCard.TitleBoxName}" HorizontalAlignment="Stretch"/>
                     <CheckBox Content="Zaznacz tło nazwy do edycji" IsChecked="{Binding IsTitleBoxSelected}" FontWeight="SemiBold"/>
-                    <StackPanel IsVisible="{Binding IsTitleBoxSelected}" Spacing="5">
-                        <Grid ColumnDefinitions="*, *" RowDefinitions="Auto, Auto" ColumnSpacing="10" RowSpacing="5">
-                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Szerokość:"/><NumericUpDown Grid.Row="1" Grid.Column="0" Value="{Binding SelectedCard.TitleBoxWidth}" Minimum="10" Maximum="400" FormatString="0"/>
-                            <TextBlock Grid.Row="0" Grid.Column="1" Text="Wysokość:"/><NumericUpDown Grid.Row="1" Grid.Column="1" Value="{Binding SelectedCard.TitleBoxHeight}" Minimum="10" Maximum="500" FormatString="0"/>
+                    <StackPanel IsVisible="{Binding IsTitleBoxSelected}" Spacing="5" Margin="0,5,0,10">
+                        <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
+                            <StackPanel Grid.Column="0"><TextBlock Text="Szerokość:"/><NumericUpDown Value="{Binding SelectedCard.TitleBoxWidth}" Minimum="10" Maximum="400" FormatString="0"/></StackPanel>
+                            <StackPanel Grid.Column="1"><TextBlock Text="Wysokość:"/><NumericUpDown Value="{Binding SelectedCard.TitleBoxHeight}" Minimum="10" Maximum="500" FormatString="0"/></StackPanel>
                         </Grid>
+                        <TextBlock Text="Z-Index:"/>
                         <NumericUpDown Value="{Binding SelectedCard.TitleBoxZIndex}" Minimum="0" Maximum="100" FormatString="0"/>
                     </StackPanel>
                     
                     <Separator Margin="0,5"/>
+
                     <TextBlock Text="Pozostałe elementy:" FontWeight="Bold" Foreground="Goldenrod"/>
                     
-                    <!-- NAZWA -->
-                    <CheckBox Content="Nazwa karty (Z-Index)" IsChecked="{Binding IsNameSelected}" FontWeight="SemiBold"/>
-                    <StackPanel IsVisible="{Binding IsNameSelected}" Spacing="5">
+                    <!-- ================= NAZWA KARTY ================= -->
+                    <CheckBox Content="Nazwa karty" IsChecked="{Binding IsNameSelected}" FontWeight="SemiBold"/>
+                    <StackPanel IsVisible="{Binding IsNameSelected}" Spacing="5" Margin="0,5,0,10">
                         <Grid ColumnDefinitions="*, 110" ColumnSpacing="10">
                             <StackPanel Grid.Column="0" Spacing="5">
                                 <TextBlock Text="Czcionka nazwy:" FontSize="12"/>
@@ -117,7 +100,8 @@
                                 </ComboBox>
                             </StackPanel>
                             <StackPanel Grid.Column="1" Spacing="5">
-                                <TextBlock Text="Rozmiar:" FontSize="12"/><NumericUpDown Value="{Binding SelectedCard.NameFontSize}" Minimum="8" Maximum="72" FormatString="0" HorizontalAlignment="Stretch"/>
+                                <TextBlock Text="Rozmiar:" FontSize="12"/>
+                                <NumericUpDown Value="{Binding SelectedCard.NameFontSize}" Minimum="8" Maximum="72" FormatString="0"/>
                             </StackPanel>
                         </Grid>
                         <TextBlock Text="Kolor nazwy:" FontSize="12" Margin="0,5,0,0"/>
@@ -128,12 +112,13 @@
                             <CheckBox Content="Pogrubienie" IsChecked="{Binding SelectedCard.IsNameBold}"/>
                             <CheckBox Content="Kursywa" IsChecked="{Binding SelectedCard.IsNameItalic}"/>
                         </StackPanel>
+                        <TextBlock Text="Z-Index:" Margin="0,5,0,0"/>
                         <NumericUpDown Value="{Binding SelectedCard.NameZIndex}" Minimum="0" Maximum="100" FormatString="0"/>
                     </StackPanel>
 
-                    <!-- ID -->
-                    <CheckBox Content="ID Karty (Z-Index)" IsChecked="{Binding IsIdSelected}" FontWeight="SemiBold"/>
-                    <StackPanel IsVisible="{Binding IsIdSelected}" Spacing="5">
+                    <!-- ================= ID KARTY ================= -->
+                    <CheckBox Content="ID Karty" IsChecked="{Binding IsIdSelected}" FontWeight="SemiBold"/>
+                    <StackPanel IsVisible="{Binding IsIdSelected}" Spacing="5" Margin="0,5,0,10">
                         <Grid ColumnDefinitions="*, 110" ColumnSpacing="10">
                             <StackPanel Grid.Column="0" Spacing="5">
                                 <TextBlock Text="Czcionka ID:" FontSize="12"/>
@@ -142,7 +127,8 @@
                                 </ComboBox>
                             </StackPanel>
                             <StackPanel Grid.Column="1" Spacing="5">
-                                <TextBlock Text="Rozmiar:" FontSize="12"/><NumericUpDown Value="{Binding SelectedCard.IdFontSize}" Minimum="6" Maximum="72" FormatString="0" HorizontalAlignment="Stretch"/>
+                                <TextBlock Text="Rozmiar:" FontSize="12"/>
+                                <NumericUpDown Value="{Binding SelectedCard.IdFontSize}" Minimum="6" Maximum="72" FormatString="0"/>
                             </StackPanel>
                         </Grid>
                         <TextBlock Text="Kolor ID:" FontSize="12" Margin="0,5,0,0"/>
@@ -153,73 +139,90 @@
                             <CheckBox Content="Pogrubienie" IsChecked="{Binding SelectedCard.IsIdBold}"/>
                             <CheckBox Content="Kursywa" IsChecked="{Binding SelectedCard.IsIdItalic}"/>
                         </StackPanel>
+                        <TextBlock Text="Z-Index:" Margin="0,5,0,0"/>
                         <NumericUpDown Value="{Binding SelectedCard.IdZIndex}" Minimum="0" Maximum="100" FormatString="0"/>
                     </StackPanel>
 
-                    <!-- ART -->
-                    <CheckBox Content="Grafika / Art (Z-Index)" IsChecked="{Binding IsArtSelected}" FontWeight="SemiBold"/>
-                    <StackPanel IsVisible="{Binding IsArtSelected}" Spacing="5">
-                        <Grid ColumnDefinitions="*, *" RowDefinitions="Auto, Auto" ColumnSpacing="10" RowSpacing="5">
-                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Szerokość:"/><NumericUpDown Grid.Row="1" Grid.Column="0" Value="{Binding SelectedCard.ArtWidth}" Minimum="10" Maximum="300" FormatString="0"/>
-                            <TextBlock Grid.Row="0" Grid.Column="1" Text="Wysokość:"/><NumericUpDown Grid.Row="1" Grid.Column="1" Value="{Binding SelectedCard.ArtHeight}" Minimum="10" Maximum="420" FormatString="0"/>
+                    <!-- ================= GRAFIKA / ART ================= -->
+                    <CheckBox Content="Grafika / Art" IsChecked="{Binding IsArtSelected}" FontWeight="SemiBold"/>
+                    <StackPanel IsVisible="{Binding IsArtSelected}" Spacing="5" Margin="0,5,0,10">
+                        <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
+                            <StackPanel Grid.Column="0"><TextBlock Text="Szerokość:"/><NumericUpDown Value="{Binding SelectedCard.ArtWidth}" Minimum="10" Maximum="300" FormatString="0"/></StackPanel>
+                            <StackPanel Grid.Column="1"><TextBlock Text="Wysokość:"/><NumericUpDown Value="{Binding SelectedCard.ArtHeight}" Minimum="10" Maximum="420" FormatString="0"/></StackPanel>
                         </Grid>
+                        <TextBlock Text="Z-Index:" Margin="0,5,0,0"/>
                         <NumericUpDown Value="{Binding SelectedCard.ArtZIndex}" Minimum="0" Maximum="100" FormatString="0"/>
                     </StackPanel>
 
-                    <!-- STOPKA -->
-                    <CheckBox Content="Stopka (Z-Index)" IsChecked="{Binding IsFooterSelected}" FontWeight="SemiBold"/>
-                    <NumericUpDown IsVisible="{Binding IsFooterSelected}" Value="{Binding SelectedCard.FooterZIndex}" Minimum="0" Maximum="100" FormatString="0"/>
+                    <!-- ================= STOPKA ================= -->
+                    <CheckBox Content="Stopka" IsChecked="{Binding IsFooterSelected}" FontWeight="SemiBold"/>
+                    <StackPanel IsVisible="{Binding IsFooterSelected}" Spacing="5" Margin="0,5,0,10">
+                        <TextBlock Text="Z-Index:"/>
+                        <NumericUpDown Value="{Binding SelectedCard.FooterZIndex}" Minimum="0" Maximum="100" FormatString="0"/>
+                    </StackPanel>
 
-                    <!-- FRAKCJA -->
-                    <CheckBox Content="Obrazek Frakcji (Z-Index)" IsChecked="{Binding IsFactionSelected}" FontWeight="SemiBold"/>
-                    <StackPanel IsVisible="{Binding IsFactionSelected}" Spacing="5">
-                        <Grid ColumnDefinitions="*, *" RowDefinitions="Auto, Auto" ColumnSpacing="10" RowSpacing="5">
-                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Szerokość:"/><NumericUpDown Grid.Row="1" Grid.Column="0" Value="{Binding SelectedCard.FactionWidth}" Minimum="10" Maximum="300" FormatString="0"/>
-                            <TextBlock Grid.Row="0" Grid.Column="1" Text="Wysokość:"/><NumericUpDown Grid.Row="1" Grid.Column="1" Value="{Binding SelectedCard.FactionHeight}" Minimum="10" Maximum="420" FormatString="0" IsReadOnly="True"/>
+                    <!-- ================= OBRAZEK FRAKCJI ================= -->
+                    <CheckBox Content="Obrazek Frakcji" IsChecked="{Binding IsFactionSelected}" FontWeight="SemiBold"/>
+                    <StackPanel IsVisible="{Binding IsFactionSelected}" Spacing="5" Margin="0,5,0,10">
+                        <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
+                            <StackPanel Grid.Column="0"><TextBlock Text="Szerokość:"/><NumericUpDown Value="{Binding SelectedCard.FactionWidth}" Minimum="10" Maximum="300" FormatString="0"/></StackPanel>
+                            <StackPanel Grid.Column="1"><TextBlock Text="Wysokość:"/><NumericUpDown Value="{Binding SelectedCard.FactionHeight}" Minimum="10" Maximum="420" FormatString="0" IsReadOnly="True"/></StackPanel>
                         </Grid>
+                        <TextBlock Text="Z-Index:" Margin="0,5,0,0"/>
                         <NumericUpDown Value="{Binding SelectedCard.FactionZIndex}" Minimum="0" Maximum="100" FormatString="0"/>
                     </StackPanel>
 
-                    <!-- ROBOTNICY -->
-                    <CheckBox Content="Ikona Robotników (Z-Index)" IsChecked="{Binding IsMaxWorkersIconSelected}" FontWeight="SemiBold"/>
-                    <StackPanel IsVisible="{Binding IsMaxWorkersIconSelected}" Spacing="5">
-                        <Grid ColumnDefinitions="*, *" RowDefinitions="Auto, Auto" ColumnSpacing="10" RowSpacing="5">
-                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Szerokość:"/><NumericUpDown Grid.Row="1" Grid.Column="0" Value="{Binding SelectedCard.MaxWorkersWidth}" Minimum="10" Maximum="300" FormatString="0"/>
-                            <TextBlock Grid.Row="0" Grid.Column="1" Text="Wysokość:"/><NumericUpDown Grid.Row="1" Grid.Column="1" Value="{Binding SelectedCard.MaxWorkersHeight}" Minimum="10" Maximum="300" FormatString="0" IsReadOnly="True"/>
+                    <!-- ================= IKONA ROBOTNIKÓW ================= -->
+                    <CheckBox Content="Ikona Robotników" IsChecked="{Binding IsMaxWorkersIconSelected}" FontWeight="SemiBold"/>
+                    <StackPanel IsVisible="{Binding IsMaxWorkersIconSelected}" Spacing="5" Margin="0,5,0,10">
+                        <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
+                            <StackPanel Grid.Column="0"><TextBlock Text="Szerokość:"/><NumericUpDown Value="{Binding SelectedCard.MaxWorkersWidth}" Minimum="10" Maximum="300" FormatString="0"/></StackPanel>
+                            <StackPanel Grid.Column="1"><TextBlock Text="Wysokość:"/><NumericUpDown Value="{Binding SelectedCard.MaxWorkersHeight}" Minimum="10" Maximum="300" FormatString="0" IsReadOnly="True"/></StackPanel>
                         </Grid>
+                        <TextBlock Text="Z-Index:" Margin="0,5,0,0"/>
                         <NumericUpDown Value="{Binding SelectedCard.MaxWorkersZIndex}" Minimum="0" Maximum="100" FormatString="0"/>
                     </StackPanel>
 
-                    <!-- KOSZT (INITIATIVE) -->
-                    <StackPanel IsVisible="{Binding IsInitiativeCostIconSelected}" Margin="0,5,0,10">
-                    <TextBlock Text="Wartość kosztu (1–23):" FontWeight="SemiBold"/>
-                    <NumericUpDown Value="{Binding SelectedCard.Cost.Initiative}" 
-                                   Minimum="1" Maximum="23" Increment="1" 
-                                   FormatString="0" 
-                                   Margin="0,5,0,10"/>
+                    <!-- ================= KOSZT INICJATYWY ================= -->
+                    <CheckBox Content="Koszt Inicjatywy" IsChecked="{Binding IsInitiativeCostIconSelected}" FontWeight="SemiBold"/>
+                    <StackPanel IsVisible="{Binding IsInitiativeCostIconSelected}" Spacing="5" Margin="0,5,0,10">
+                        <TextBlock Text="Wartość kosztu (1–23):" FontWeight="SemiBold"/>
+                        <NumericUpDown Value="{Binding SelectedCard.Cost.Initiative}" Minimum="1" Maximum="23" Increment="1" FormatString="0"/>
+                        
+                        <TextBlock Text="Rozmiar:" FontWeight="SemiBold" Margin="0,5,0,0"/>
+                        <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
+                            <StackPanel Grid.Column="0"><TextBlock Text="Szerokość:" FontSize="11" Foreground="Gray"/><NumericUpDown Value="{Binding SelectedCard.CostWidth}" Increment="5" Minimum="10" Maximum="300" FormatString="0"/></StackPanel>
+                            <StackPanel Grid.Column="1"><TextBlock Text="Wysokość:" FontSize="11" Foreground="Gray"/><NumericUpDown Value="{Binding SelectedCard.CostHeight}" Increment="5" Minimum="10" Maximum="300" FormatString="0"/></StackPanel>
+                        </Grid>
+                        
+                        <TextBlock Text="Z-Index:" Margin="0,5,0,0"/>
+                        <NumericUpDown Value="{Binding SelectedCard.CostZIndex}" Increment="1" Minimum="-10" Maximum="100" FormatString="0"/>
+                    </StackPanel>
 
-                    <!-- Rozmiar -->
-                    <TextBlock Text="Rozmiar:" FontWeight="SemiBold" Margin="0,0,0,5"/>
-                    <Grid ColumnDefinitions="*, 10, *">
-                        <StackPanel Grid.Column="0">
-                            <TextBlock Text="Szerokość:" FontSize="11" Foreground="Gray"/>
-                            <NumericUpDown Value="{Binding SelectedCard.CostWidth}" Increment="5" Minimum="10" Maximum="300"/>
-                        </StackPanel>
-                        <StackPanel Grid.Column="2">
-                            <TextBlock Text="Wysokość:" FontSize="11" Foreground="Gray"/>
-                            <NumericUpDown Value="{Binding SelectedCard.CostHeight}" Increment="5" Minimum="10" Maximum="300"/>
-                        </StackPanel>
-                    </Grid>
+                    <!-- ================= IKONA PRODUKCJI ================= -->
+                    <CheckBox Content="Ikona Produkcji" IsChecked="{Binding IsProductionIconSelected}" FontWeight="SemiBold"/>
+                    <StackPanel IsVisible="{Binding IsProductionIconSelected}" Spacing="5" Margin="0,5,0,10">
+                        <TextBlock Text="Rozmiar:" FontWeight="SemiBold"/>
+                        <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
+                            <StackPanel Grid.Column="0"><TextBlock Text="Szerokość:" FontSize="11" Foreground="Gray"/><NumericUpDown Value="{Binding SelectedCard.ProductionWidth}" Increment="5" Minimum="10" Maximum="300" FormatString="0"/></StackPanel>
+                            <StackPanel Grid.Column="1"><TextBlock Text="Wysokość:" FontSize="11" Foreground="Gray"/><NumericUpDown Value="{Binding SelectedCard.ProductionHeight}" Increment="5" Minimum="10" Maximum="300" FormatString="0"/></StackPanel>
+                        </Grid>
 
-                    <!-- Z-Index -->
-                    <TextBlock Text="Z-Index:" FontWeight="SemiBold" Margin="0,10,0,5"/>
-                    <NumericUpDown Value="{Binding SelectedCard.CostZIndex}" Increment="1" Minimum="-10" Maximum="100" />
-                </StackPanel>
+                        <TextBlock Text="Z-Index:" Margin="0,5,0,0"/>
+                        <NumericUpDown Value="{Binding SelectedCard.ProductionZIndex}" Increment="1" Minimum="-10" Maximum="100" FormatString="0"/>
+                    </StackPanel>
+
                 </StackPanel>
             </ScrollViewer>
         </Expander>
+        
+        <!-- Uchwyt do zmiany rozmiaru panelu -->
         <Thumb Width="20" Height="20" HorizontalAlignment="Right" VerticalAlignment="Bottom" DragDelta="GraphicPanelResize_DragDelta" Cursor="BottomRightCorner" Background="Transparent">
-            <Thumb.Template><ControlTemplate><TextBlock Text="◢" Foreground="#999" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"/></ControlTemplate></Thumb.Template>
+            <Thumb.Template>
+                <ControlTemplate>
+                    <TextBlock Text="◢" Foreground="#999" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </ControlTemplate>
+            </Thumb.Template>
         </Thumb>
     </Grid>
 </UserControl>

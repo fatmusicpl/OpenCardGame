@@ -15,7 +15,7 @@ using OpenCardGame.Core.Models;
 
 namespace OpenCardGame.CardMaker.ViewModels;
 
-public enum CardElement { None, Name, Id, Art, Footer, Faction, MaxWorkersIcon, Frame, TitleBox, InitiativeCostIcon }
+public enum CardElement { None, Name, Id, Art, Footer, Faction, MaxWorkersIcon, Frame, TitleBox, InitiativeCostIcon, ProductionIcon }
 
 public record ColorOption(string Name, string Hex);
 
@@ -48,6 +48,8 @@ public partial class MainWindowViewModel : ViewModelBase
     [ObservableProperty] private bool _isMaxWorkersIconSelected;
     [ObservableProperty] private bool _isFrameSelected;
     [ObservableProperty] private bool _isInitiativeCostIconSelected;
+    [ObservableProperty] private bool _isProductionIconSelected;
+
 
 
     public ObservableCollection<string> SetCodes { get; } = new() { "Base2027", "Ext2027" };
@@ -60,6 +62,13 @@ public partial class MainWindowViewModel : ViewModelBase
     public IReadOnlyList<CardType> CardTypes { get; } = Enum.GetValues<CardType>();
     [ObservableProperty] private string? _selectedBackgroundToAdd;
 
+    public bool IsTerrainCardSelected => SelectedCard is TerrainCard;
+
+    partial void OnSelectedCardChanged(Card? value)
+    {
+        // Powiadamiamy UI, że wartość IsTerrainCardSelected mogła się zmienić
+        OnPropertyChanged(nameof(IsTerrainCardSelected));
+    }
 
     // Metoda pomocnicza do tworzenia kontrolki dla danej karty
     private Control CreateCardPreview(Card card)
@@ -146,6 +155,13 @@ public partial class MainWindowViewModel : ViewModelBase
         "avares://OpenCardGame.CardMaker/Assets/Fonts/Grenze_Gotisch/static#Grenze Gotisch",
         "avares://OpenCardGame.CardMaker/Assets/Fonts/Marcellus#Marcellus",
         "avares://OpenCardGame.CardMaker/Assets/Fonts/MedievalSharp#MedievalSharp",
+    };
+
+    public record ProductionOption(ProductionType Type, string DisplayName);
+    public List<ProductionOption> AvailableProductions { get; } = new()
+    {
+        new(ProductionType.Food5, "5 żywności"),
+        new(ProductionType.Food4Initiative2, "4 żywności + 2 inicjatywy")
     };
 
     public MainWindowViewModel()
@@ -246,6 +262,7 @@ public partial class MainWindowViewModel : ViewModelBase
         CardElement.MaxWorkersIcon => IsMaxWorkersIconSelected,
         CardElement.Frame => IsFrameSelected,
         CardElement.InitiativeCostIcon => IsInitiativeCostIconSelected,
+        CardElement.ProductionIcon => IsProductionIconSelected,
 
         _ => false
     };
@@ -262,6 +279,7 @@ public partial class MainWindowViewModel : ViewModelBase
             IsMaxWorkersIconSelected = false;
             IsFrameSelected = false;
             IsInitiativeCostIconSelected = false;
+            IsProductionIconSelected = false;
         }
 
         switch (element)
@@ -274,6 +292,7 @@ public partial class MainWindowViewModel : ViewModelBase
             case CardElement.MaxWorkersIcon: IsMaxWorkersIconSelected = !IsMaxWorkersIconSelected || !isShiftPressed; break;
             case CardElement.Frame: IsFrameSelected = !IsFrameSelected || !isShiftPressed; break;
             case CardElement.InitiativeCostIcon: IsInitiativeCostIconSelected = !IsInitiativeCostIconSelected || !isShiftPressed; break;
+            case CardElement.ProductionIcon: IsProductionIconSelected = !IsProductionIconSelected || !isShiftPressed; break;
         }
     }
 
@@ -287,6 +306,7 @@ public partial class MainWindowViewModel : ViewModelBase
         IsMaxWorkersIconSelected = false;
         IsFrameSelected = false;
         IsInitiativeCostIconSelected = false;
+        IsProductionIconSelected = false;
     }
 
     [RelayCommand]

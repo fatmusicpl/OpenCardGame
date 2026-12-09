@@ -74,6 +74,12 @@
                            HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
 
+            <!-- IKONA PRODUKCJI -->
+            <Image Canvas.Left="{Binding ProductionX}" Canvas.Top="{Binding ProductionY}"
+                   Width="{Binding ProductionWidth}" Height="{Binding ProductionHeight}"
+                   ZIndex="{Binding ProductionZIndex}"
+                   Source="{Binding ProductionType, Converter={StaticResource ProductionImgConverter}}" Stretch="Fill" />
+
             <!-- STOPKA (Teren) -->
             <Border Canvas.Left="{Binding FooterX}" Canvas.Top="{Binding FooterY}"
                     Width="230" Height="80" ZIndex="{Binding FooterZIndex}" 
