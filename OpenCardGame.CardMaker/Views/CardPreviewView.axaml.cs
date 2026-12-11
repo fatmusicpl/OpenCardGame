@@ -197,6 +197,12 @@ public partial class CardPreviewView : UserControl
     private void FooterThumb_Tapped(object? sender, TappedEventArgs e) =>
         Element_Tapped(sender, e, CardElement.Footer);
 
+    private void CardTypeThumb_DragDelta(object? sender, VectorEventArgs e) =>
+    Element_DragDelta(e.Vector, CardElement.CardTypeIcon);
+
+    private void CardTypeThumb_Tapped(object? sender, TappedEventArgs e) =>
+        Element_Tapped(sender, e, CardElement.CardTypeIcon);
+
     // --- PRZESUWANIE ELEMENTÓW ---
     private void Element_DragDelta(Vector delta, CardElement draggedElement)
     {
@@ -263,6 +269,11 @@ public partial class CardPreviewView : UserControl
         {
             vm.SelectedCard.ProductionX += delta.X;
             vm.SelectedCard.ProductionY += delta.Y;
+        }
+        if (vm.IsCardTypeIconSelected)
+        {
+            vm.SelectedCard.CardTypeX += delta.X;
+            vm.SelectedCard.CardTypeY += delta.Y;
         }
     }
 

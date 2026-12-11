@@ -1,0 +1,78 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:OpenCardGame.CardMaker.ViewModels"
+             x:Class="OpenCardGame.CardMaker.Views.LayersPanelView"
+             x:DataType="vm:MainWindowViewModel">
+    <Grid>
+        <Expander IsExpanded="True" HorizontalContentAlignment="Stretch" HorizontalAlignment="Stretch"
+                  Background="White" Padding="15,5,15,15" CornerRadius="6">
+            <Expander.Header>
+                <Thumb DragDelta="LayersPanel_DragDelta" Cursor="SizeAll" HorizontalAlignment="Stretch">
+                    <Thumb.Template>
+                        <ControlTemplate>
+                            <Grid Height="40" HorizontalAlignment="Stretch">
+                                <TextBlock Text="Warstwy" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" Foreground="#333"/>
+                            </Grid>
+                        </ControlTemplate>
+                    </Thumb.Template>
+                </Thumb>
+            </Expander.Header>
+            <ScrollViewer>
+                <ItemsControl ItemsSource="{Binding Layers}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:LayerItemViewModel">
+                            <Border BorderBrush="#E0E0E0" BorderThickness="0,0,0,1" Padding="0,5">
+                                <Grid ColumnDefinitions="Auto, Auto, *, Auto" RowDefinitions="Auto, Auto">
+                                    
+                                    <!-- Zaznaczanie (Hak) -->
+                                    <CheckBox Grid.RowSpan="2" Grid.Column="0" VerticalAlignment="Center" 
+                                              IsChecked="{Binding IsSelected, Mode=TwoWay}" Margin="0,0,5,0"/>
+                                    
+                                    <!-- Oko (Widoczność) -->
+                                    <CheckBox Grid.RowSpan="2" Grid.Column="1" VerticalAlignment="Center" IsChecked="{Binding IsVisible}" Margin="0,0,10,0">
+                                        <CheckBox.Template>
+                                            <ControlTemplate>
+                                                <TextBlock Text="👁" FontSize="16" Foreground="#333">
+                                                    <TextBlock.Styles>
+                                                        <!-- Domyślny stan (odznaczone) - przygaszone -->
+                                                        <Style Selector="TextBlock">
+                                                            <Setter Property="Opacity" Value="0.3"/>
+                                                        </Style>
+                                                        <!-- Stan zaznaczony (CheckBox:checked) - pełna widoczność -->
+                                                        <Style Selector="CheckBox:checked TextBlock">
+                                                            <Setter Property="Opacity" Value="1.0"/>
+                                                        </Style>
+                                                    </TextBlock.Styles>
+                                                </TextBlock>
+                                            </ControlTemplate>
+                                        </CheckBox.Template>
+                                    </CheckBox>
+
+                                    <!-- Nazwa warstwy -->
+                                    <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding Name}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                    
+                                    <!-- Suwak przezroczystości -->
+                                    <Slider Grid.Row="1" Grid.Column="2" Minimum="0" Maximum="1" Value="{Binding Opacity}" Margin="0,5,10,0"/>
+                                    
+                                    <!-- Strzałki (kolejność) -->
+                                    <StackPanel Grid.RowSpan="2" Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Button Content="▲" Command="{Binding $parent[ItemsControl].((vm:MainWindowViewModel)DataContext).MoveLayerUpCommand}" CommandParameter="{Binding}" Padding="5,2" Margin="0,0,2,0"/>
+                                        <Button Content="▼" Command="{Binding $parent[ItemsControl].((vm:MainWindowViewModel)DataContext).MoveLayerDownCommand}" CommandParameter="{Binding}" Padding="5,2"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Expander>
+        <!-- Uchwyt do zmiany rozmiaru panelu -->
+        <Thumb Width="20" Height="20" HorizontalAlignment="Right" VerticalAlignment="Bottom" DragDelta="LayersPanelResize_DragDelta" Cursor="BottomRightCorner" Background="Transparent">
+            <Thumb.Template>
+                <ControlTemplate>
+                    <TextBlock Text="◢" Foreground="#999" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </ControlTemplate>
+            </Thumb.Template>
+        </Thumb>
+    </Grid>
+</UserControl>

@@ -15,7 +15,7 @@ using OpenCardGame.Core.Models;
 
 namespace OpenCardGame.CardMaker.ViewModels;
 
-public enum CardElement { None, Name, Id, Art, Footer, Faction, MaxWorkersIcon, Frame, TitleBox, InitiativeCostIcon, ProductionIcon }
+public enum CardElement { None, Name, Id, Art, Footer, Faction, MaxWorkersIcon, Frame, TitleBox, InitiativeCostIcon, ProductionIcon, CardTypeIcon }
 
 public record ColorOption(string Name, string Hex);
 
@@ -35,9 +35,14 @@ public partial class MainWindowViewModel : ViewModelBase
     [ObservableProperty] private double _propsPanelHeight = 450;
 
     [ObservableProperty] private double _graphicPanelX = 10;
-    [ObservableProperty] private double _graphicPanelY = 420;
+    [ObservableProperty] private double _graphicPanelY = 480;
     [ObservableProperty] private double _graphicPanelWidth = 380;
     [ObservableProperty] private double _graphicPanelHeight = 450;
+
+    [ObservableProperty] private double _layersPanelX = 420; 
+    [ObservableProperty] private double _layersPanelY = 10;
+    [ObservableProperty] private double _layersPanelWidth = 380;
+    [ObservableProperty] private double _layersPanelHeight = 450;
 
     // Stany zaznaczenia
     [ObservableProperty] private bool _isNameSelected;
@@ -48,8 +53,10 @@ public partial class MainWindowViewModel : ViewModelBase
     [ObservableProperty] private bool _isMaxWorkersIconSelected;
     [ObservableProperty] private bool _isFrameSelected;
     [ObservableProperty] private bool _isInitiativeCostIconSelected;
+    [ObservableProperty] private bool _isCardTypeIconSelected;
     [ObservableProperty] private bool _isProductionIconSelected;
 
+    public ObservableCollection<LayerItemViewModel> Layers { get; } = new();
 
 
     public ObservableCollection<string> SetCodes { get; } = new() { "Base2027", "Ext2027" };
@@ -64,10 +71,76 @@ public partial class MainWindowViewModel : ViewModelBase
 
     public bool IsTerrainCardSelected => SelectedCard is TerrainCard;
 
+
+    public void RebuildLayers()
+    {
+        Layers.Clear();
+        if (SelectedCard == null) return;
+
+        var card = SelectedCard;
+
+        // 1. Dodaj tła (mogą być wielokrotne)
+        foreach (var bg in card.BackgroundLayers)
+            Layers.Add(new LayerItemViewModel(card, $"Tło: {bg.ImagePath}", CardElement.None, bg));
+
+        // 2. Dodaj stałe elementy
+        Layers.Add(new LayerItemViewModel(card, "Ramka", CardElement.Frame));
+        Layers.Add(new LayerItemViewModel(card, "Tło nazwy", CardElement.TitleBox));
+        Layers.Add(new LayerItemViewModel(card, "Nazwa", CardElement.Name));
+        Layers.Add(new LayerItemViewModel(card, "ID Karty", CardElement.Id));
+        Layers.Add(new LayerItemViewModel(card, "Grafika / Art", CardElement.Art));
+        Layers.Add(new LayerItemViewModel(card, "Stopka", CardElement.Footer));
+        Layers.Add(new LayerItemViewModel(card, "Frakcja", CardElement.Faction));
+        Layers.Add(new LayerItemViewModel(card, "Robotnicy", CardElement.MaxWorkersIcon));
+        Layers.Add(new LayerItemViewModel(card, "Koszt Inicjatywy", CardElement.InitiativeCostIcon));
+        Layers.Add(new LayerItemViewModel(card, "Produkcja", CardElement.ProductionIcon));
+
+        SortLayers();
+    }
+
+    public void SortLayers()
+    {
+        var sorted = Layers.OrderByDescending(l => l.ZIndex).ToList();
+        Layers.Clear();
+        foreach (var l in sorted) Layers.Add(l);
+    }
+
+    [RelayCommand]
+    private void MoveLayerUp(LayerItemViewModel layer)
+    {
+        if (layer == null) return;
+        var index = Layers.IndexOf(layer);
+        if (index > 0)
+        {
+            var above = Layers[index - 1];
+            // Zamieniamy Z-Index miejscami
+            int temp = layer.ZIndex;
+            layer.ZIndex = above.ZIndex;
+            above.ZIndex = temp;
+            SortLayers();
+        }
+    }
+
+    [RelayCommand]
+    private void MoveLayerDown(LayerItemViewModel layer)
+    {
+        if (layer == null) return;
+        var index = Layers.IndexOf(layer);
+        if (index < Layers.Count - 1)
+        {
+            var below = Layers[index + 1];
+            int temp = layer.ZIndex;
+            layer.ZIndex = below.ZIndex;
+            below.ZIndex = temp;
+            SortLayers();
+        }
+    }
     partial void OnSelectedCardChanged(Card? value)
     {
         // Powiadamiamy UI, że wartość IsTerrainCardSelected mogła się zmienić
         OnPropertyChanged(nameof(IsTerrainCardSelected));
+        RebuildLayers();
+        UpdateAvailableCardTypeIcons();
     }
 
     // Metoda pomocnicza do tworzenia kontrolki dla danej karty
@@ -96,6 +169,81 @@ public partial class MainWindowViewModel : ViewModelBase
         "#4C9AFF", // Niebieski
         "#4CFF4C"  // Zielony
     };
+
+    public ObservableCollection<string> AvailableCardTypeIcons { get; } = new();
+    [ObservableProperty] private string? _selectedCardTypeIconToAdd;
+
+    private static readonly Dictionary<string, string[]> _iconMapping = new()
+    {
+        { "Plains", new[] { "plain1.png", "plain2.png" } },
+        { "Forest", new[] { "forest1.png", "forest2.png" } },
+        { "Mountains", new[] { "mountains1.png", "mountains2.png" } },
+        { "Swamp", new[] { "swamp1.png", "swamp2.png" } },
+        { "Hills", new[] { "hills1.png", "hills2.png" } },
+        { "Desert", new[] { "desert1.png", "desert2.png" } },
+        { "Coast", new[] { "coast1.png", "coast2.png" } },
+
+        { "Armor", new[] { "armor1.png" } },
+        { "Artillery", new[] { "artillery1.png", "artillery2.png", "artillery3.png" } },
+        { "Bomber", new[] { "bomber1.png", "bomber2.png", "bomber3.png" } },
+        { "CAS", new[] { "cas1.png", "cas2.png" } },
+        { "Fighter", new[] { "fighter1.png", "fighter2.png", "fighter3.png" } },
+        //{ "Missile", new[] { "missile1.png" } },
+        { "Pistol", new[] { "pistol1.png", "pistol2.png", "pistol3.png" } },
+        { "Rifle", new[] { "rifle1.png", "rifle2.png", "rifle3.png" } },
+        //{ "SAM", new[] { "sam1.png" } },
+        { "Shield", new[] { "shield1.png", "shield2.png" } },
+        { "Sword", new[] { "sword1.png", "sword2.png", "sword3.png" } },
+        { "Tank", new[] { "tank1.png", "tank2.png", "tank3.png" } },
+        { "Vehicle", new[] { "vehicle1.png", "vehicle2.png", "vehicle3.png" } },
+        //{ "Drone", new[] { "drone1.png" } },
+        //{ "AA", new[] { "aa1.png" }  }
+    };
+
+    private void UpdateAvailableCardTypeIcons()
+    {
+        if (SelectedCard == null) return;
+
+        string? subtype = null;
+        if (SelectedCard is TerrainCard tc) subtype = tc.TerrainType.ToString();
+
+        if (subtype != null && _iconMapping.ContainsKey(subtype))
+        {
+            var targetIcons = _iconMapping[subtype];
+
+            // Aktualizujemy listę tylko wtedy, gdy faktycznie zmienił się podtyp
+            bool listChanged = AvailableCardTypeIcons.Count != targetIcons.Length;
+            if (!listChanged)
+            {
+                for (int i = 0; i < targetIcons.Length; i++)
+                {
+                    if (AvailableCardTypeIcons[i] != targetIcons[i])
+                    {
+                        listChanged = true;
+                        break;
+                    }
+                }
+            }
+
+            if (listChanged)
+            {
+                AvailableCardTypeIcons.Clear();
+                foreach (var icon in targetIcons)
+                    AvailableCardTypeIcons.Add(icon);
+            }
+
+            // Jeśli karta nie ma przypisanej ikony lub wybrana ikona nie pasuje do nowego podtypu, ustaw domyślną
+            if (string.IsNullOrEmpty(SelectedCard.CardTypeIconName) || !targetIcons.Contains(SelectedCard.CardTypeIconName))
+            {
+                SelectedCard.CardTypeIconName = targetIcons.FirstOrDefault() ?? "None";
+            }
+        }
+        else
+        {
+            AvailableCardTypeIcons.Clear();
+            SelectedCard.CardTypeIconName = "None";
+        }
+    }
 
     // Lista ramek (podmień nazwy na swoje pliki z Core/Assets/Frames)
     public IReadOnlyList<string> AvailableFrames { get; } = new List<string>
@@ -133,6 +281,7 @@ public partial class MainWindowViewModel : ViewModelBase
 
             // Automatycznie zaznacz nowo dodaną warstwę (jeśli masz taką właściwość)
             SelectedBackgroundLayer = newLayer;
+            RebuildLayers();
         }
     }
 
@@ -143,6 +292,7 @@ public partial class MainWindowViewModel : ViewModelBase
         {
             SelectedCard.BackgroundLayers.Remove(layer);
             if (SelectedBackgroundLayer == layer) SelectedBackgroundLayer = null;
+            RebuildLayers();
         }
     }
     [ObservableProperty] private bool _isTitleBoxSelected;
@@ -174,6 +324,8 @@ public partial class MainWindowViewModel : ViewModelBase
         // Jeśli wczytano karty, zaznacz pierwszą
         if (Cards.Count > 0)
             SelectedCard = Cards[0];
+
+        RebuildLayers();
     }
 
     [RelayCommand]
@@ -263,6 +415,7 @@ public partial class MainWindowViewModel : ViewModelBase
         CardElement.Frame => IsFrameSelected,
         CardElement.InitiativeCostIcon => IsInitiativeCostIconSelected,
         CardElement.ProductionIcon => IsProductionIconSelected,
+        CardElement.CardTypeIcon => IsCardTypeIconSelected,
 
         _ => false
     };
@@ -280,6 +433,7 @@ public partial class MainWindowViewModel : ViewModelBase
             IsFrameSelected = false;
             IsInitiativeCostIconSelected = false;
             IsProductionIconSelected = false;
+            IsCardTypeIconSelected = false;
         }
 
         switch (element)
@@ -293,6 +447,7 @@ public partial class MainWindowViewModel : ViewModelBase
             case CardElement.Frame: IsFrameSelected = !IsFrameSelected || !isShiftPressed; break;
             case CardElement.InitiativeCostIcon: IsInitiativeCostIconSelected = !IsInitiativeCostIconSelected || !isShiftPressed; break;
             case CardElement.ProductionIcon: IsProductionIconSelected = !IsProductionIconSelected || !isShiftPressed; break;
+            case CardElement.CardTypeIcon: IsCardTypeIconSelected = !IsCardTypeIconSelected || !isShiftPressed; break;
         }
     }
 
@@ -307,6 +462,7 @@ public partial class MainWindowViewModel : ViewModelBase
         IsFrameSelected = false;
         IsInitiativeCostIconSelected = false;
         IsProductionIconSelected = false;
+        IsCardTypeIconSelected = false;
     }
 
     [RelayCommand]

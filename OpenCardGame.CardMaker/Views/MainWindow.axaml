@@ -27,6 +27,12 @@
                     <views:GraphicEditorPanelView Canvas.Left="{Binding GraphicPanelX}" Canvas.Top="{Binding GraphicPanelY}" 
                                                   Width="{Binding GraphicPanelWidth}" Height="{Binding GraphicPanelHeight}"
                                                   IsVisible="{Binding SelectedCard, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+
+                    <views:LayersPanelView DataContext="{Binding}" 
+                       Canvas.Left="{Binding LayersPanelX}" 
+                       Canvas.Top="{Binding LayersPanelY}"
+                       Width="{Binding LayersPanelWidth}" 
+                       Height="{Binding LayersPanelHeight}" />
                 </Canvas>
             </Grid>
         </Border>

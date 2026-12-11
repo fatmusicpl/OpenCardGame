@@ -18,6 +18,7 @@
         <local:BackgroundNameToBitmapConverter x:Key="BackgroundNameToBitmapConverter"/>
         <local:CostToImageConverter x:Key="CostImgConverter"/>
         <local:ProductionTypeToImageConverter x:Key="ProductionImgConverter"/>
+        <local:CardTypeIconToImageConverter x:Key="CardTypeIconImgConverter"/>
 
     </Application.Resources>
     

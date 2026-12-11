@@ -13,17 +13,23 @@
             <Image Canvas.Left="{Binding FrameX}" Canvas.Top="{Binding FrameY}"
                    Width="{Binding FrameWidth}" Height="{Binding FrameHeight}"
                    ZIndex="{Binding FrameZIndex}"
+                   Opacity="{Binding FrameOpacity}"
+                   IsVisible="{Binding FrameIsVisible}"
                    Source="{Binding FrameName, Converter={StaticResource FrameImgConverter}}" Stretch="Fill" />
 
             <!-- TŁO NAZWY -->
             <Image Canvas.Left="{Binding TitleBoxX}" Canvas.Top="{Binding TitleBoxY}"
                    Width="{Binding TitleBoxWidth}" Height="{Binding TitleBoxHeight}"
                    ZIndex="{Binding TitleBoxZIndex}"
+                   Opacity="{Binding TitleBoxOpacity}"
+                   IsVisible="{Binding TitleBoxIsVisible}"
                    Source="{Binding TitleBoxName, Converter={StaticResource TitleBoxImgConverter}}" Stretch="Fill" />
 
             <!-- GRAFIKA (ART) -->
             <Border Canvas.Left="{Binding ArtX}" Canvas.Top="{Binding ArtY}"
                     Width="{Binding ArtWidth}" Height="{Binding ArtHeight}"
+                    Opacity="{Binding ArtOpacity}"
+                    IsVisible="{Binding ArtIsVisible}"
                     ZIndex="{Binding ArtZIndex}" Background="#44000000" CornerRadius="5">
                 <TextBlock Text="Miejsce na grafikę" Foreground="Gray" VerticalAlignment="Center" HorizontalAlignment="Center"/>
             </Border>
@@ -32,11 +38,23 @@
             <Image Canvas.Left="{Binding FactionX}" Canvas.Top="{Binding FactionY}"
                    Width="{Binding FactionWidth}" Height="{Binding FactionHeight}"
                    ZIndex="{Binding FactionZIndex}"
+                   Opacity="{Binding FactionOpacity}"
+                   IsVisible="{Binding FactionIsVisible}"
                    Source="{Binding Faction, Converter={StaticResource FactionImgConverter}}" Stretch="Fill" />
+
+            <!-- IKONA PODTYPU -->
+            <Image Canvas.Left="{Binding CardTypeX}" Canvas.Top="{Binding CardTypeY}"
+                   Width="{Binding CardTypeWidth}" Height="{Binding CardTypeHeight}"
+                   ZIndex="{Binding CardTypeZIndex}"
+                   Opacity="{Binding CardTypeOpacity}"
+                   IsVisible="{Binding CardTypeIsVisible}"
+                   Source="{Binding CardTypeIconName, Converter={StaticResource CardTypeIconImgConverter}}" Stretch="Fill" />
 
             <!-- MAX ROBOTNICY -->
             <Panel Canvas.Left="{Binding MaxWorkersX}" Canvas.Top="{Binding MaxWorkersY}"
                    Width="{Binding MaxWorkersWidth}" Height="{Binding MaxWorkersHeight}"
+                   Opacity="{Binding MaxWorkersOpacity}"
+                   IsVisible="{Binding MaxWorkersIsVisible}"
                    ZIndex="{Binding MaxWorkersZIndex}">
                 <Image DataContext="{Binding}" x:DataType="core:TerrainCard" 
                        Source="{Binding MaxWorkers, Converter={StaticResource MaxWorkersImgConverter}}" Stretch="Fill" />
@@ -46,11 +64,15 @@
             <Image Canvas.Left="{Binding CostX}" Canvas.Top="{Binding CostY}"
                    Width="{Binding CostWidth}" Height="{Binding CostHeight}"
                    ZIndex="{Binding CostZIndex}"
+                   Opacity="{Binding CostOpacity}"
+                   IsVisible="{Binding CostIsVisible}"
                    Source="{Binding Cost.Initiative, Converter={StaticResource CostImgConverter}}" Stretch="Fill" />
 
             <!-- NAZWA KARTY (Użyto Border, aby idealnie odwzorować Padding z edytora) -->
             <Border Canvas.Left="{Binding NameX}" Canvas.Top="{Binding NameY}"
                     Width="220" Height="35" ZIndex="{Binding NameZIndex}"
+                    Opacity="{Binding NameOpacity}"
+                    IsVisible="{Binding NameIsVisible}"
                     Background="Transparent" CornerRadius="8" Padding="5">
                 <TextBlock Text="{Binding Name}" 
                            Foreground="{Binding NameColor, Converter={StaticResource HexToBrushConverter}}"
@@ -58,12 +80,16 @@
                            FontSize="{Binding NameFontSize}"
                            FontWeight="{Binding IsNameBold, Converter={StaticResource BoldConverter}}"
                            FontStyle="{Binding IsNameItalic, Converter={StaticResource ItalicConverter}}"
+                           Opacity="{Binding NameOpacity}"
+                           IsVisible="{Binding NameIsVisible}"
                            TextWrapping="Wrap" HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
 
             <!-- ID KARTY -->
             <Border Canvas.Left="{Binding IdX}" Canvas.Top="{Binding IdY}"
                     Width="220" Height="20" ZIndex="{Binding IdZIndex}"
+                    Opacity="{Binding IdOpacity}"
+                    IsVisible="{Binding IdIsVisible}"
                     Background="Transparent" CornerRadius="4" Padding="2">
                 <TextBlock Text="{Binding Id}" 
                            Foreground="{Binding IdColor, Converter={StaticResource HexToBrushConverter}}"
@@ -71,6 +97,8 @@
                            FontSize="{Binding IdFontSize}"
                            FontWeight="{Binding IsIdBold, Converter={StaticResource BoldConverter}}"
                            FontStyle="{Binding IsIdItalic, Converter={StaticResource ItalicConverter}}"
+                           Opacity="{Binding IdOpacity}"
+                           IsVisible="{Binding IdIsVisible}"
                            HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
 
@@ -78,16 +106,16 @@
             <Image Canvas.Left="{Binding ProductionX}" Canvas.Top="{Binding ProductionY}"
                    Width="{Binding ProductionWidth}" Height="{Binding ProductionHeight}"
                    ZIndex="{Binding ProductionZIndex}"
+                   Opacity="{Binding FrameOpacity}"
+                   IsVisible="{Binding FrameIsVisible}"
                    Source="{Binding ProductionType, Converter={StaticResource ProductionImgConverter}}" Stretch="Fill" />
 
             <!-- STOPKA (Teren) -->
             <Border Canvas.Left="{Binding FooterX}" Canvas.Top="{Binding FooterY}"
                     Width="230" Height="80" ZIndex="{Binding FooterZIndex}" 
+                    Opacity="{Binding FooterOpacity}"
+                    IsVisible="{Binding FooterIsVisible}"
                     Background="Transparent" Padding="10">
-                <TextBlock DataContext="{Binding}" x:DataType="core:TerrainCard" 
-                           Text="{Binding TerrainType, StringFormat='Teren: {0}'}" 
-                           Foreground="White" FontSize="12" 
-                           VerticalAlignment="Center" HorizontalAlignment="Center"/>
             </Border>
         </Canvas>
     </Border>

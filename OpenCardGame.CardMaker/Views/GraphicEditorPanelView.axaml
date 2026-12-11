@@ -172,6 +172,16 @@
                         <NumericUpDown Value="{Binding SelectedCard.FactionZIndex}" Minimum="0" Maximum="100" FormatString="0"/>
                     </StackPanel>
 
+                    <!-- IKONA PODTYPU -->
+                    <CheckBox Content="Ikona podtypu" IsChecked="{Binding IsCardTypeIconSelected}" FontWeight="SemiBold"/>
+                    <StackPanel IsVisible="{Binding IsCardTypeIconSelected}" Spacing="5" Margin="0,5,0,10">
+                        <TextBlock Text="Rozmiar:" FontWeight="SemiBold"/>
+                        <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
+                            <StackPanel Grid.Column="0"><TextBlock Text="Szerokość:" FontSize="11" Foreground="Gray"/><NumericUpDown Value="{Binding SelectedCard.CardTypeWidth}" Increment="5" Minimum="10" Maximum="300" FormatString="0"/></StackPanel>
+                            <StackPanel Grid.Column="1"><TextBlock Text="Wysokość:" FontSize="11" Foreground="Gray"/><NumericUpDown Value="{Binding SelectedCard.CardTypeHeight}" Increment="5" Minimum="10" Maximum="300" FormatString="0"/></StackPanel>
+                        </Grid>
+                    </StackPanel>
+
                     <!-- ================= IKONA ROBOTNIKÓW ================= -->
                     <CheckBox Content="Ikona Robotników" IsChecked="{Binding IsMaxWorkersIconSelected}" FontWeight="SemiBold"/>
                     <StackPanel IsVisible="{Binding IsMaxWorkersIconSelected}" Spacing="5" Margin="0,5,0,10">

@@ -5,6 +5,12 @@ namespace OpenCardGame.Core.Models; // dostosuj namespace, jeśli jest inny
 
 public class BackgroundLayer : INotifyPropertyChanged
 {
+    private bool _isVisible = true;
+    public bool IsVisible { get => _isVisible; set { if (_isVisible != value) { _isVisible = value; OnPropertyChanged(); } } }
+
+    private double _opacity = 1.0;
+    public double Opacity { get => _opacity; set { if (_opacity != value) { _opacity = value; OnPropertyChanged(); } } }
+
     private string _imagePath;
     public string ImagePath
     {

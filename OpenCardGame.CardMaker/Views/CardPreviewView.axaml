@@ -15,6 +15,8 @@
                 <Thumb Canvas.Left="{Binding SelectedCard.FrameX}" Canvas.Top="{Binding SelectedCard.FrameY}"
                        Width="{Binding SelectedCard.FrameWidth}" Height="{Binding SelectedCard.FrameHeight}"
                        ZIndex="{Binding SelectedCard.FrameZIndex}"
+                       Opacity="{Binding SelectedCard.FrameOpacity}"
+                       IsVisible="{Binding SelectedCard.FrameIsVisible}"
                        DragDelta="FrameThumb_DragDelta" Tapped="FrameThumb_Tapped" Cursor="SizeAll">
                     <Thumb.Template>
                         <ControlTemplate>
@@ -32,6 +34,8 @@
                 <Thumb Canvas.Left="{Binding SelectedCard.TitleBoxX}" Canvas.Top="{Binding SelectedCard.TitleBoxY}"
                        Width="{Binding SelectedCard.TitleBoxWidth}" Height="{Binding SelectedCard.TitleBoxHeight}"
                        ZIndex="{Binding SelectedCard.TitleBoxZIndex}"
+                       Opacity="{Binding SelectedCard.FrameOpacity}"
+                       IsVisible="{Binding SelectedCard.FrameIsVisible}"
                        DragDelta="TitleBoxThumb_DragDelta" Tapped="TitleBoxThumb_Tapped" Cursor="SizeAll">
                     <Thumb.Template>
                         <ControlTemplate>
@@ -47,6 +51,8 @@
                 <Thumb Canvas.Left="{Binding SelectedCard.ArtX}" Canvas.Top="{Binding SelectedCard.ArtY}"
                        Width="{Binding SelectedCard.ArtWidth}" Height="{Binding SelectedCard.ArtHeight}"
                        ZIndex="{Binding SelectedCard.ArtZIndex}"
+                       Opacity="{Binding SelectedCard.FrameOpacity}"
+                       IsVisible="{Binding SelectedCard.FrameIsVisible}"
                        DragDelta="ArtThumb_DragDelta" Tapped="ArtThumb_Tapped" Cursor="SizeAll">
                     <Thumb.Template>
                         <ControlTemplate>
@@ -64,6 +70,8 @@
                 <Thumb Canvas.Left="{Binding SelectedCard.FactionX}" Canvas.Top="{Binding SelectedCard.FactionY}"
                        Width="{Binding SelectedCard.FactionWidth}" Height="{Binding SelectedCard.FactionHeight}"
                        ZIndex="{Binding SelectedCard.FactionZIndex}"
+                       Opacity="{Binding SelectedCard.FactionOpacity}"
+                       IsVisible="{Binding SelectedCard.FactionIsVisible}"
                        DragDelta="FactionThumb_DragDelta" Tapped="FactionThumb_Tapped" Cursor="SizeAll">
                     <Thumb.Template>
                         <ControlTemplate>
@@ -75,10 +83,29 @@
                     </Thumb.Template>
                 </Thumb>
 
+                <!-- IKONA PODTYPU -->
+                <Thumb Canvas.Left="{Binding SelectedCard.CardTypeX}" Canvas.Top="{Binding SelectedCard.CardTypeY}"
+                       Width="{Binding SelectedCard.CardTypeWidth}" Height="{Binding SelectedCard.CardTypeHeight}"
+                       ZIndex="{Binding SelectedCard.CardTypeZIndex}"
+                       Opacity="{Binding SelectedCard.CardTypeOpacity}"
+                       IsVisible="{Binding SelectedCard.CardTypeIsVisible}"
+                       DragDelta="CardTypeThumb_DragDelta" Tapped="CardTypeThumb_Tapped" Cursor="SizeAll">
+                    <Thumb.Template>
+                        <ControlTemplate>
+                            <Grid>
+                                <Image Source="{Binding SelectedCard.CardTypeIconName, Converter={StaticResource CardTypeIconImgConverter}}" Stretch="Fill" />
+                                <Border BorderThickness="2" BorderBrush="Goldenrod" Background="Transparent" IsVisible="{Binding $parent[UserControl].DataContext.IsCardTypeIconSelected}" />
+                            </Grid>
+                        </ControlTemplate>
+                    </Thumb.Template>
+                </Thumb>
+
                 <!-- IKONA MAX ROBOTNIKÓW -->
                 <Thumb Canvas.Left="{Binding SelectedCard.MaxWorkersX}" Canvas.Top="{Binding SelectedCard.MaxWorkersY}"
                        Width="{Binding SelectedCard.MaxWorkersWidth}" Height="{Binding SelectedCard.MaxWorkersHeight}"
                        ZIndex="{Binding SelectedCard.MaxWorkersZIndex}"
+                       Opacity="{Binding SelectedCard.MaxWorkersOpacity}"
+                       IsVisible="{Binding SelectedCard.MaxWorkersIsVisible}"
                        DragDelta="MaxWorkersThumb_DragDelta" Tapped="MaxWorkersThumb_Tapped" Cursor="SizeAll">
                     <Thumb.Template>
                         <ControlTemplate>
@@ -94,6 +121,8 @@
                 <Thumb Canvas.Left="{Binding SelectedCard.CostX}" Canvas.Top="{Binding SelectedCard.CostY}"
                        Width="{Binding SelectedCard.CostWidth}" Height="{Binding SelectedCard.CostHeight}"
                        ZIndex="{Binding SelectedCard.CostZIndex}"
+                       Opacity="{Binding SelectedCard.FrameOpacity}"
+                       IsVisible="{Binding SelectedCard.FrameIsVisible}"
                        DragDelta="InitiativeCostThumb_DragDelta" Tapped="InitiativeCostThumb_Tapped" Cursor="SizeAll">
                     <Thumb.Template>
                         <ControlTemplate>
@@ -119,6 +148,8 @@
                                                FontSize="{Binding SelectedCard.NameFontSize}"
                                                FontWeight="{Binding SelectedCard.IsNameBold, Converter={StaticResource BoldConverter}}"
                                                FontStyle="{Binding SelectedCard.IsNameItalic, Converter={StaticResource ItalicConverter}}"
+                                               Opacity="{Binding SelectedCard.FrameOpacity}"
+                                               IsVisible="{Binding SelectedCard.FrameIsVisible}"
                                                TextWrapping="Wrap" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
                                 <Border BorderThickness="2" BorderBrush="Goldenrod" Background="Transparent" IsVisible="{Binding $parent[UserControl].DataContext.IsNameSelected}" />
@@ -141,6 +172,8 @@
                                                FontSize="{Binding SelectedCard.IdFontSize}"
                                                FontWeight="{Binding SelectedCard.IsIdBold, Converter={StaticResource BoldConverter}}"
                                                FontStyle="{Binding SelectedCard.IsIdItalic, Converter={StaticResource ItalicConverter}}"
+                                               Opacity="{Binding SelectedCard.FrameOpacity}"
+                                               IsVisible="{Binding SelectedCard.FrameIsVisible}"
                                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
                                 <Border BorderThickness="2" BorderBrush="Goldenrod" Background="Transparent" IsVisible="{Binding $parent[UserControl].DataContext.IsIdSelected}" />
@@ -153,6 +186,8 @@
                 <Thumb Canvas.Left="{Binding SelectedCard.ProductionX}" Canvas.Top="{Binding SelectedCard.ProductionY}"
                        Width="{Binding SelectedCard.ProductionWidth}" Height="{Binding SelectedCard.ProductionHeight}"
                        ZIndex="{Binding SelectedCard.ProductionZIndex}"
+                       Opacity="{Binding SelectedCard.FrameOpacity}"
+                       IsVisible="{Binding SelectedCard.FrameIsVisible}"
                        DragDelta="ProductionThumb_DragDelta" Tapped="ProductionThumb_Tapped" Cursor="SizeAll">
                     <Thumb.Template>
                         <ControlTemplate>
@@ -167,14 +202,14 @@
                 <!-- STOPKA KARTY -->
                 <Thumb Canvas.Left="{Binding SelectedCard.FooterX}" Canvas.Top="{Binding SelectedCard.FooterY}"
                        Width="230" Height="80" ZIndex="{Binding SelectedCard.FooterZIndex}"
+                       Opacity="{Binding SelectedCard.FooterOpacity}"
+                       IsVisible="{Binding SelectedCard.FooterIsVisible}"
                        DragDelta="FooterThumb_DragDelta" Tapped="FooterThumb_Tapped" Cursor="SizeAll">
                     <Thumb.Template>
                         <ControlTemplate>
                             <Grid>
                                 <Border Background="Transparent" CornerRadius="8" Padding="10">
-                                    <StackPanel DataContext="{Binding SelectedCard}" x:DataType="core:TerrainCard">
-                                        <TextBlock Text="{Binding TerrainType, StringFormat='Teren: {0}'}" Foreground="White" FontSize="12"/>
-                                    </StackPanel>
+                                    
                                 </Border>
                                 <Border BorderThickness="2" BorderBrush="Goldenrod" Background="Transparent" IsVisible="{Binding $parent[UserControl].DataContext.IsFooterSelected}" />
                             </Grid>

@@ -16,6 +16,128 @@ namespace OpenCardGame.Core;
 
 public abstract class Card : INotifyPropertyChanged
 {
+    // --- WŁAŚCIWOŚCI IKONY PODTYPU (CARD TYPE ICON) ---
+    private string _cardTypeIconName = "None";
+    public string CardTypeIconName { get => _cardTypeIconName; set { if (_cardTypeIconName != value) { _cardTypeIconName = value; OnPropertyChanged(); } } }
+
+    private const double CardTypeAspectRatio = 5.0 / 6.0;
+    private bool _isUpdatingCardTypeSize = false;
+
+    private double _cardTypeX = 10;
+    public double CardTypeX { get => _cardTypeX; set { if (_cardTypeX != value) { _cardTypeX = value; OnPropertyChanged(); } } }
+
+    private double _cardTypeY = 10;
+    public double CardTypeY { get => _cardTypeY; set { if (_cardTypeY != value) { _cardTypeY = value; OnPropertyChanged(); } } }
+
+    private double _cardTypeWidth = 60;
+    public double CardTypeWidth
+    {
+        get => _cardTypeWidth;
+        set
+        {
+            if (_isUpdatingCardTypeSize) return;
+            if (System.Math.Abs(_cardTypeWidth - value) > 0.01)
+            {
+                _isUpdatingCardTypeSize = true;
+                _cardTypeWidth = value;
+                _cardTypeHeight = value / CardTypeAspectRatio;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(CardTypeHeight));
+                _isUpdatingCardTypeSize = false;
+            }
+        }
+    }
+
+    private double _cardTypeHeight = 60;
+    public double CardTypeHeight
+    {
+        get => _cardTypeHeight;
+        set
+        {
+            if (_isUpdatingCardTypeSize) return;
+            if (System.Math.Abs(_cardTypeHeight - value) > 0.01)
+            {
+                _isUpdatingCardTypeSize = true;
+                _cardTypeHeight = value;
+                _cardTypeWidth = value * CardTypeAspectRatio;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(CardTypeWidth));
+                _isUpdatingCardTypeSize = false;
+            }
+        }
+    }
+
+    private int _cardTypeZIndex = 8;
+    public int CardTypeZIndex { get => _cardTypeZIndex; set { if (_cardTypeZIndex != value) { _cardTypeZIndex = value; OnPropertyChanged(); } } }
+
+    private bool _cardTypeIsVisible = true;
+    public bool CardTypeIsVisible { get => _cardTypeIsVisible; set { if (_cardTypeIsVisible != value) { _cardTypeIsVisible = value; OnPropertyChanged(); } } }
+
+    private double _cardTypeOpacity = 1.0;
+    public double CardTypeOpacity { get => _cardTypeOpacity; set { if (_cardTypeOpacity != value) { _cardTypeOpacity = value; OnPropertyChanged(); } } }
+    // --- WŁAŚCIWOŚCI WIDOCZNOŚCI I PRZEZROCZYSTOŚCI DLA WSZYSTKICH ELEMENTÓW ---
+
+    // Ramka
+    private bool _frameIsVisible = true;
+    public bool FrameIsVisible { get => _frameIsVisible; set { if (_frameIsVisible != value) { _frameIsVisible = value; OnPropertyChanged(); } } }
+    private double _frameOpacity = 1.0;
+    public double FrameOpacity { get => _frameOpacity; set { if (_frameOpacity != value) { _frameOpacity = value; OnPropertyChanged(); } } }
+
+    // Tło nazwy (Title Box)
+    private bool _titleBoxIsVisible = true;
+    public bool TitleBoxIsVisible { get => _titleBoxIsVisible; set { if (_titleBoxIsVisible != value) { _titleBoxIsVisible = value; OnPropertyChanged(); } } }
+    private double _titleBoxOpacity = 1.0;
+    public double TitleBoxOpacity { get => _titleBoxOpacity; set { if (_titleBoxOpacity != value) { _titleBoxOpacity = value; OnPropertyChanged(); } } }
+
+    // Nazwa
+    private bool _nameIsVisible = true;
+    public bool NameIsVisible { get => _nameIsVisible; set { if (_nameIsVisible != value) { _nameIsVisible = value; OnPropertyChanged(); } } }
+    private double _nameOpacity = 1.0;
+    public double NameOpacity { get => _nameOpacity; set { if (_nameOpacity != value) { _nameOpacity = value; OnPropertyChanged(); } } }
+
+    // ID
+    private bool _idIsVisible = true;
+    public bool IdIsVisible { get => _idIsVisible; set { if (_idIsVisible != value) { _idIsVisible = value; OnPropertyChanged(); } } }
+    private double _idOpacity = 1.0;
+    public double IdOpacity { get => _idOpacity; set { if (_idOpacity != value) { _idOpacity = value; OnPropertyChanged(); } } }
+
+    // Grafika (Art)
+    private bool _artIsVisible = true;
+    public bool ArtIsVisible { get => _artIsVisible; set { if (_artIsVisible != value) { _artIsVisible = value; OnPropertyChanged(); } } }
+    private double _artOpacity = 1.0;
+    public double ArtOpacity { get => _artOpacity; set { if (_artOpacity != value) { _artOpacity = value; OnPropertyChanged(); } } }
+
+    // Stopka
+    private bool _footerIsVisible = true;
+    public bool FooterIsVisible { get => _footerIsVisible; set { if (_footerIsVisible != value) { _footerIsVisible = value; OnPropertyChanged(); } } }
+    private double _footerOpacity = 1.0;
+    public double FooterOpacity { get => _footerOpacity; set { if (_footerOpacity != value) { _footerOpacity = value; OnPropertyChanged(); } } }
+
+    // Frakcja
+    private bool _factionIsVisible = true;
+    public bool FactionIsVisible { get => _factionIsVisible; set { if (_factionIsVisible != value) { _factionIsVisible = value; OnPropertyChanged(); } } }
+    private double _factionOpacity = 1.0;
+    public double FactionOpacity { get => _factionOpacity; set { if (_factionOpacity != value) { _factionOpacity = value; OnPropertyChanged(); } } }
+
+    // Robotnicy (MaxWorkers)
+    private bool _maxWorkersIsVisible = true;
+    public bool MaxWorkersIsVisible { get => _maxWorkersIsVisible; set { if (_maxWorkersIsVisible != value) { _maxWorkersIsVisible = value; OnPropertyChanged(); } } }
+    private double _maxWorkersOpacity = 1.0;
+    public double MaxWorkersOpacity { get => _maxWorkersOpacity; set { if (_maxWorkersOpacity != value) { _maxWorkersOpacity = value; OnPropertyChanged(); } } }
+
+    // Koszt (Initiative)
+    private bool _costIsVisible = true;
+    public bool CostIsVisible { get => _costIsVisible; set { if (_costIsVisible != value) { _costIsVisible = value; OnPropertyChanged(); } } }
+    private double _costOpacity = 1.0;
+    public double CostOpacity { get => _costOpacity; set { if (_costOpacity != value) { _costOpacity = value; OnPropertyChanged(); } } }
+
+    // Produkcja
+    private bool _productionIsVisible = true;
+    public bool ProductionIsVisible { get => _productionIsVisible; set { if (_productionIsVisible != value) { _productionIsVisible = value; OnPropertyChanged(); } } }
+    private double _productionOpacity = 1.0;
+    public double ProductionOpacity { get => _productionOpacity; set { if (_productionOpacity != value) { _productionOpacity = value; OnPropertyChanged(); } } }
+
+
     // --- WŁAŚCIWOŚCI PRODUKCJI (ZASOBÓW) ---
     private ProductionType _productionType = ProductionType.None;
     public ProductionType ProductionType

@@ -38,6 +38,13 @@
                     <StackPanel DataContext="{Binding SelectedCard}" x:DataType="core:TerrainCard" Spacing="15">
                         <TextBlock Text="Typ Terenu:" FontWeight="Bold"/>
                         <ComboBox ItemsSource="{Binding $parent[UserControl].DataContext.TerrainTypes}" SelectedItem="{Binding TerrainType}" HorizontalAlignment="Stretch"/>
+                        
+                        <!-- NOWY WYBÓR IKONY PODTYPU -->
+                        <TextBlock Text="Ikona podtypu:" FontWeight="Bold" Margin="0,5,0,0"/>
+                        <ComboBox ItemsSource="{Binding $parent[UserControl].DataContext.AvailableCardTypeIcons}" 
+                                  SelectedItem="{Binding CardTypeIconName, Mode=TwoWay}" 
+                                  HorizontalAlignment="Stretch"/>
+                                  
                         <TextBlock Text="Maks. Robotników:" FontWeight="Bold"/>
                         <NumericUpDown Value="{Binding MaxWorkers}" Minimum="2" Maximum="6" Increment="1" FormatString="0"/>
                     </StackPanel>
