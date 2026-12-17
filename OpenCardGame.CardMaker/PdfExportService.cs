@@ -39,25 +39,27 @@ public class PdfExportService
             {
                 var view = new PrintCardView { DataContext = card };
 
-                // Viewbox rozciągnie bazową kartę (300x420) na pełne 744x1038
+                // Wymuś ponowne powiadomienie o zmianie dla ikony podtypu,
+                // aby konwerter zdążył załadować bitmapę przed zrzutem.
+                var iconName = card.CardTypeIconName;
+                card.CardTypeIconName = "None";
+                card.CardTypeIconName = iconName;
+
                 var viewbox = new Viewbox
                 {
                     Child = view,
                     Stretch = Stretch.Fill
                 };
 
-                // Przypisujemy Viewbox do okna
                 tempWindow.Content = viewbox;
 
-                // Wymuszamy przeliczenie layoutu
                 tempWindow.Measure(new Avalonia.Size(744, 1038));
                 tempWindow.Arrange(new Rect(0, 0, 744, 1038));
                 tempWindow.UpdateLayout();
+                Dispatcher.UIThread.RunJobs(); // przetwarza kolejkę UI (ładowanie obrazów)
+                await Task.Delay(100);
+                Dispatcher.UIThread.RunJobs();
 
-                // Dajemy Avalonii ułamek sekundy na doczytanie czcionek i tekstur z pamięci
-                await Task.Delay(150);
-
-                // Renderujemy przy DPI 96 (standard), aby zachować mapowanie 1 piksel = 1 piksel w bitmapie
                 var renderTarget = new RenderTargetBitmap(new PixelSize(744, 1038), new Vector(96, 96));
                 renderTarget.Render(tempWindow);
 

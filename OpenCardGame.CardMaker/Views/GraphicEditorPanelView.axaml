@@ -116,12 +116,12 @@
                         <NumericUpDown Value="{Binding SelectedCard.NameZIndex}" Minimum="0" Maximum="100" FormatString="0"/>
                     </StackPanel>
 
-                    <!-- ================= ID KARTY ================= -->
-                    <CheckBox Content="ID Karty" IsChecked="{Binding IsIdSelected}" FontWeight="SemiBold"/>
+                    <!-- ID I AUTOR (wspólne opcje) -->
+                    <CheckBox Content="ID Karty / Autor" IsChecked="{Binding IsIdSelected}" FontWeight="SemiBold"/>
                     <StackPanel IsVisible="{Binding IsIdSelected}" Spacing="5" Margin="0,5,0,10">
                         <Grid ColumnDefinitions="*, 110" ColumnSpacing="10">
                             <StackPanel Grid.Column="0" Spacing="5">
-                                <TextBlock Text="Czcionka ID:" FontSize="12"/>
+                                <TextBlock Text="Czcionka:" FontSize="12"/>
                                 <ComboBox ItemsSource="{Binding AvailableFonts}" SelectedItem="{Binding SelectedCard.IdFont}" HorizontalAlignment="Stretch">
                                     <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Converter={StaticResource FontNameConverter}}"/></DataTemplate></ComboBox.ItemTemplate>
                                 </ComboBox>
@@ -131,7 +131,7 @@
                                 <NumericUpDown Value="{Binding SelectedCard.IdFontSize}" Minimum="6" Maximum="72" FormatString="0"/>
                             </StackPanel>
                         </Grid>
-                        <TextBlock Text="Kolor ID:" FontSize="12" Margin="0,5,0,0"/>
+                        <TextBlock Text="Kolor:" FontSize="12" Margin="0,5,0,0"/>
                         <ComboBox ItemsSource="{Binding AvailableColors}" SelectedItem="{Binding SelectedCard.IdColor}" HorizontalAlignment="Stretch">
                             <ComboBox.ItemTemplate><DataTemplate><StackPanel Orientation="Horizontal" Spacing="10"><Border Width="16" Height="16" Background="{Binding Converter={StaticResource HexToBrushConverter}}" BorderBrush="Gray" BorderThickness="1"/><TextBlock Text="{Binding}" VerticalAlignment="Center"/></StackPanel></DataTemplate></ComboBox.ItemTemplate>
                         </ComboBox>
@@ -139,19 +139,23 @@
                             <CheckBox Content="Pogrubienie" IsChecked="{Binding SelectedCard.IsIdBold}"/>
                             <CheckBox Content="Kursywa" IsChecked="{Binding SelectedCard.IsIdItalic}"/>
                         </StackPanel>
-                        <TextBlock Text="Z-Index:" Margin="0,5,0,0"/>
-                        <NumericUpDown Value="{Binding SelectedCard.IdZIndex}" Minimum="0" Maximum="100" FormatString="0"/>
                     </StackPanel>
 
-                    <!-- ================= GRAFIKA / ART ================= -->
+                    <!-- ART -->
                     <CheckBox Content="Grafika / Art" IsChecked="{Binding IsArtSelected}" FontWeight="SemiBold"/>
                     <StackPanel IsVisible="{Binding IsArtSelected}" Spacing="5" Margin="0,5,0,10">
-                        <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
+                        
+                        <!-- WYBÓR PLIKU Z DYSKU -->
+                        <TextBlock Text="Plik graficzny:" FontSize="12"/>
+                        <Grid ColumnDefinitions="*, Auto">
+                            <TextBox Grid.Column="0" Text="{Binding SelectedCard.ArtworkPath}" IsReadOnly="True" Margin="0,0,5,0" Watermark="Brak wybranego pliku..."/>
+                            <Button Grid.Column="1" Content="Wybierz..." Click="OnSelectArtImageClicked" Padding="10,5"/>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*, *" ColumnSpacing="10" Margin="0,5,0,0">
                             <StackPanel Grid.Column="0"><TextBlock Text="Szerokość:"/><NumericUpDown Value="{Binding SelectedCard.ArtWidth}" Minimum="10" Maximum="300" FormatString="0"/></StackPanel>
                             <StackPanel Grid.Column="1"><TextBlock Text="Wysokość:"/><NumericUpDown Value="{Binding SelectedCard.ArtHeight}" Minimum="10" Maximum="420" FormatString="0"/></StackPanel>
                         </Grid>
-                        <TextBlock Text="Z-Index:" Margin="0,5,0,0"/>
-                        <NumericUpDown Value="{Binding SelectedCard.ArtZIndex}" Minimum="0" Maximum="100" FormatString="0"/>
                     </StackPanel>
 
                     <!-- ================= STOPKA ================= -->

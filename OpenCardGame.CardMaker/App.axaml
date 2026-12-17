@@ -19,6 +19,7 @@
         <local:CostToImageConverter x:Key="CostImgConverter"/>
         <local:ProductionTypeToImageConverter x:Key="ProductionImgConverter"/>
         <local:CardTypeIconToImageConverter x:Key="CardTypeIconImgConverter"/>
+        <local:FilePathToImageConverter x:Key="FilePathToImageConverter"/>
 
     </Application.Resources>
     

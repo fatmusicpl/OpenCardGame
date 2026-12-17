@@ -60,6 +60,7 @@ public partial class LayerItemViewModel : ObservableObject
         CardElement.TitleBox => _card.TitleBoxZIndex,
         CardElement.Name => _card.NameZIndex,
         CardElement.Id => _card.IdZIndex,
+        CardElement.Author => _card.AuthorZIndex,
         CardElement.Art => _card.ArtZIndex,
         CardElement.Footer => _card.FooterZIndex,
         CardElement.Faction => _card.FactionZIndex,
@@ -78,6 +79,7 @@ public partial class LayerItemViewModel : ObservableObject
             case CardElement.TitleBox: _card.TitleBoxZIndex = value; break;
             case CardElement.Name: _card.NameZIndex = value; break;
             case CardElement.Id: _card.IdZIndex = value; break;
+            case CardElement.Author: _card.AuthorZIndex = value; break;
             case CardElement.Art: _card.ArtZIndex = value; break;
             case CardElement.Footer: _card.FooterZIndex = value; break;
             case CardElement.Faction: _card.FactionZIndex = value; break;
@@ -94,6 +96,7 @@ public partial class LayerItemViewModel : ObservableObject
         CardElement.TitleBox => _card.TitleBoxIsVisible,
         CardElement.Name => _card.NameIsVisible,
         CardElement.Id => _card.IdIsVisible,
+        CardElement.Author => _card.AuthorIsVisible,
         CardElement.Art => _card.ArtIsVisible,
         CardElement.Footer => _card.FooterIsVisible,
         CardElement.Faction => _card.FactionIsVisible,
@@ -112,6 +115,7 @@ public partial class LayerItemViewModel : ObservableObject
             case CardElement.TitleBox: _card.TitleBoxIsVisible = value; break;
             case CardElement.Name: _card.NameIsVisible = value; break;
             case CardElement.Id: _card.IdIsVisible = value; break;
+            case CardElement.Author: _card.AuthorIsVisible = value; break;
             case CardElement.Art: _card.ArtIsVisible = value; break;
             case CardElement.Footer: _card.FooterIsVisible = value; break;
             case CardElement.Faction: _card.FactionIsVisible = value; break;
@@ -127,6 +131,7 @@ public partial class LayerItemViewModel : ObservableObject
         CardElement.TitleBox => _card.TitleBoxOpacity,
         CardElement.Name => _card.NameOpacity,
         CardElement.Id => _card.IdOpacity,
+        CardElement.Author => _card.AuthorOpacity,
         CardElement.Art => _card.ArtOpacity,
         CardElement.Footer => _card.FooterOpacity,
         CardElement.Faction => _card.FactionOpacity,
@@ -145,6 +150,7 @@ public partial class LayerItemViewModel : ObservableObject
             case CardElement.TitleBox: _card.TitleBoxOpacity = value; break;
             case CardElement.Name: _card.NameOpacity = value; break;
             case CardElement.Id: _card.IdOpacity = value; break;
+            case CardElement.Author: _card.AuthorOpacity = value; break;
             case CardElement.Art: _card.ArtOpacity = value; break;
             case CardElement.Footer: _card.FooterOpacity = value; break;
             case CardElement.Faction: _card.FactionOpacity = value; break;

@@ -8,6 +8,7 @@ using Avalonia.Data;
 using Avalonia.Data.Converters;
 using Avalonia.Input;
 using Avalonia.Media;
+using Avalonia.VisualTree;
 using OpenCardGame.CardMaker.ViewModels;
 using OpenCardGame.Core;
 using OpenCardGame.Core.Models;
@@ -129,7 +130,8 @@ public partial class CardPreviewView : UserControl
     {
         if (sender is Image image && image.DataContext is BackgroundLayer layer)
         {
-            _startPointerPosition = e.GetPosition(this);
+            // Używamy MainCanvas zamiast this!
+            _startPointerPosition = e.GetPosition(MainCanvas);
             _startX = layer.X;
             _startY = layer.Y;
             _draggedLayer = layer;
@@ -143,7 +145,8 @@ public partial class CardPreviewView : UserControl
     {
         if (_draggedLayer != null)
         {
-            var currentPosition = e.GetPosition(this);
+            // Używamy MainCanvas zamiast this!
+            var currentPosition = e.GetPosition(MainCanvas);
             var delta = currentPosition - _startPointerPosition;
 
             _draggedLayer.X = _startX + delta.X;
@@ -152,7 +155,6 @@ public partial class CardPreviewView : UserControl
             e.Handled = true;
         }
     }
-
     private void OnBackgroundPointerReleased(object? sender, PointerReleasedEventArgs e)
     {
         if (_draggedLayer != null)
@@ -197,119 +199,123 @@ public partial class CardPreviewView : UserControl
     private void FooterThumb_Tapped(object? sender, TappedEventArgs e) =>
         Element_Tapped(sender, e, CardElement.Footer);
 
-    private void CardTypeThumb_DragDelta(object? sender, VectorEventArgs e) =>
-    Element_DragDelta(e.Vector, CardElement.CardTypeIcon);
-
     private void CardTypeThumb_Tapped(object? sender, TappedEventArgs e) =>
         Element_Tapped(sender, e, CardElement.CardTypeIcon);
-
-    // --- PRZESUWANIE ELEMENTÓW ---
-    private void Element_DragDelta(Vector delta, CardElement draggedElement)
-    {
-        if (DataContext is not MainWindowViewModel vm || vm.SelectedCard == null)
-            return;
-
-        if (!vm.IsElementSelected(draggedElement))
-            vm.SelectElement(draggedElement, false);
-
-        if (vm.IsFrameSelected)
-        {
-            vm.SelectedCard.FrameX += delta.X;
-            vm.SelectedCard.FrameY += delta.Y;
-        }
-
-        if (vm.IsTitleBoxSelected)
-        {
-            vm.SelectedCard.TitleBoxX += delta.X;
-            vm.SelectedCard.TitleBoxY += delta.Y;
-        }
-
-        if (vm.IsArtSelected)
-        {
-            vm.SelectedCard.ArtX += delta.X;
-            vm.SelectedCard.ArtY += delta.Y;
-        }
-
-        if (vm.IsFactionSelected)
-        {
-            vm.SelectedCard.FactionX += delta.X;
-            vm.SelectedCard.FactionY += delta.Y;
-        }
-
-        if (vm.IsMaxWorkersIconSelected)
-        {
-            vm.SelectedCard.MaxWorkersX += delta.X;
-            vm.SelectedCard.MaxWorkersY += delta.Y;
-        }
-
-        if (vm.IsNameSelected)
-        {
-            vm.SelectedCard.NameX += delta.X;
-            vm.SelectedCard.NameY += delta.Y;
-        }
-
-        if (vm.IsIdSelected)
-        {
-            vm.SelectedCard.IdX += delta.X;
-            vm.SelectedCard.IdY += delta.Y;
-        }
-
-        if (vm.IsFooterSelected)
-        {
-            vm.SelectedCard.FooterX += delta.X;
-            vm.SelectedCard.FooterY += delta.Y;
-        }
-
-        if (vm.IsInitiativeCostIconSelected)
-        {
-            vm.SelectedCard.CostX += delta.X;
-            vm.SelectedCard.CostY += delta.Y;
-        }
-        if (vm.IsProductionIconSelected)
-        {
-            vm.SelectedCard.ProductionX += delta.X;
-            vm.SelectedCard.ProductionY += delta.Y;
-        }
-        if (vm.IsCardTypeIconSelected)
-        {
-            vm.SelectedCard.CardTypeX += delta.X;
-            vm.SelectedCard.CardTypeY += delta.Y;
-        }
-    }
-
-    private void FrameThumb_DragDelta(object? sender, VectorEventArgs e) =>
-        Element_DragDelta(e.Vector, CardElement.Frame);
-
-    private void TitleBoxThumb_DragDelta(object? sender, VectorEventArgs e) =>
-        Element_DragDelta(e.Vector, CardElement.TitleBox);
-
-    private void ArtThumb_DragDelta(object? sender, VectorEventArgs e) =>
-        Element_DragDelta(e.Vector, CardElement.Art);
-
-    private void FactionThumb_DragDelta(object? sender, VectorEventArgs e) =>
-        Element_DragDelta(e.Vector, CardElement.Faction);
-
-    private void MaxWorkersThumb_DragDelta(object? sender, VectorEventArgs e) =>
-        Element_DragDelta(e.Vector, CardElement.MaxWorkersIcon);
-
-    private void NameThumb_DragDelta(object? sender, VectorEventArgs e) =>
-        Element_DragDelta(e.Vector, CardElement.Name);
-
-    private void IdThumb_DragDelta(object? sender, VectorEventArgs e) =>
-        Element_DragDelta(e.Vector, CardElement.Id);
-
-    private void FooterThumb_DragDelta(object? sender, VectorEventArgs e) =>
-        Element_DragDelta(e.Vector, CardElement.Footer);
-
-    private void InitiativeCostThumb_DragDelta(object? sender, VectorEventArgs e) =>
-        Element_DragDelta(e.Vector, CardElement.InitiativeCostIcon);
 
     private void InitiativeCostThumb_Tapped(object? sender, TappedEventArgs e) =>
         Element_Tapped(sender, e, CardElement.InitiativeCostIcon);
 
-    private void ProductionThumb_DragDelta(object? sender, VectorEventArgs e) =>
-        Element_DragDelta(e.Vector, CardElement.ProductionIcon);
-
     private void ProductionThumb_Tapped(object? sender, TappedEventArgs e) =>
         Element_Tapped(sender, e, CardElement.ProductionIcon);
+
+    // --- PRZESUWANIE ELEMENTÓW ---
+    // Zmieniono sygnaturę - dodano object? sender
+    private void Element_DragDelta(object? sender, Vector delta, CardElement draggedElement)
+    {
+        if (DataContext is not MainWindowViewModel vm || vm.SelectedCard == null)
+            return;
+
+        // 1. OBLICZANIE SKALI VIEWBOX
+        double scaleX = 1.0;
+        double scaleY = 1.0;
+
+        if (sender is Control control)
+        {
+            var viewbox = control.FindAncestorOfType<Viewbox>();
+            if (viewbox != null && viewbox.Bounds.Width > 0 && viewbox.Bounds.Height > 0)
+            {
+                // Bazowy rozmiar karty to 300x420
+                scaleX = 300.0 / viewbox.Bounds.Width;
+                scaleY = 420.0 / viewbox.Bounds.Height;
+            }
+        }
+
+        // Skorygowana delta
+        Vector scaledDelta = new Vector(delta.X * scaleX, delta.Y * scaleY);
+
+        CardElement target = CardElement.None;
+        if (vm.IsFrameSelected) target = CardElement.Frame;
+        else if (vm.IsTitleBoxSelected) target = CardElement.TitleBox;
+        else if (vm.IsArtSelected) target = CardElement.Art;
+        else if (vm.IsFactionSelected) target = CardElement.Faction;
+        else if (vm.IsMaxWorkersIconSelected) target = CardElement.MaxWorkersIcon;
+        else if (vm.IsInitiativeCostIconSelected) target = CardElement.InitiativeCostIcon;
+        else if (vm.IsProductionIconSelected) target = CardElement.ProductionIcon;
+        else if (vm.IsCardTypeIconSelected) target = CardElement.CardTypeIcon;
+        else if (vm.IsNameSelected) target = CardElement.Name;
+        else if (vm.IsIdSelected) target = CardElement.Id;
+        else if (vm.IsFooterSelected) target = CardElement.Footer;
+        else if (vm.IsAuthorSelected) target = CardElement.Author;
+
+        if (target == CardElement.None) return;
+
+        double cardWidth = 300;
+        double cardHeight = 420;
+
+        switch (target)
+        {
+            case CardElement.Frame:
+                vm.SelectedCard.FrameX = Math.Clamp(vm.SelectedCard.FrameX + scaledDelta.X, 0, Math.Max(0, cardWidth - vm.SelectedCard.FrameWidth));
+                vm.SelectedCard.FrameY = Math.Clamp(vm.SelectedCard.FrameY + scaledDelta.Y, 0, Math.Max(0, cardHeight - vm.SelectedCard.FrameHeight));
+                break;
+            case CardElement.Art:
+                vm.SelectedCard.ArtX = Math.Clamp(vm.SelectedCard.ArtX + scaledDelta.X, 0, Math.Max(0, cardWidth - vm.SelectedCard.ArtWidth));
+                vm.SelectedCard.ArtY = Math.Clamp(vm.SelectedCard.ArtY + scaledDelta.Y, 0, Math.Max(0, cardHeight - vm.SelectedCard.ArtHeight));
+                break;
+            case CardElement.Faction:
+                vm.SelectedCard.FactionX = Math.Clamp(vm.SelectedCard.FactionX + scaledDelta.X, 0, Math.Max(0, cardWidth - vm.SelectedCard.FactionWidth));
+                vm.SelectedCard.FactionY = Math.Clamp(vm.SelectedCard.FactionY + scaledDelta.Y, 0, Math.Max(0, cardHeight - vm.SelectedCard.FactionHeight));
+                break;
+            case CardElement.MaxWorkersIcon:
+                vm.SelectedCard.MaxWorkersX = Math.Clamp(vm.SelectedCard.MaxWorkersX + scaledDelta.X, 0, Math.Max(0, cardWidth - vm.SelectedCard.MaxWorkersWidth));
+                vm.SelectedCard.MaxWorkersY = Math.Clamp(vm.SelectedCard.MaxWorkersY + scaledDelta.Y, 0, Math.Max(0, cardHeight - vm.SelectedCard.MaxWorkersHeight));
+                break;
+            case CardElement.InitiativeCostIcon:
+                vm.SelectedCard.CostX = Math.Clamp(vm.SelectedCard.CostX + scaledDelta.X, 0, Math.Max(0, cardWidth - vm.SelectedCard.CostWidth));
+                vm.SelectedCard.CostY = Math.Clamp(vm.SelectedCard.CostY + scaledDelta.Y, 0, Math.Max(0, cardHeight - vm.SelectedCard.CostHeight));
+                break;
+            case CardElement.ProductionIcon:
+                vm.SelectedCard.ProductionX = Math.Clamp(vm.SelectedCard.ProductionX + scaledDelta.X, 0, Math.Max(0, cardWidth - vm.SelectedCard.ProductionWidth));
+                vm.SelectedCard.ProductionY = Math.Clamp(vm.SelectedCard.ProductionY + scaledDelta.Y, 0, Math.Max(0, cardHeight - vm.SelectedCard.ProductionHeight));
+                break;
+            case CardElement.CardTypeIcon:
+                vm.SelectedCard.CardTypeX = Math.Clamp(vm.SelectedCard.CardTypeX + scaledDelta.X, 0, Math.Max(0, cardWidth - vm.SelectedCard.CardTypeWidth));
+                vm.SelectedCard.CardTypeY = Math.Clamp(vm.SelectedCard.CardTypeY + scaledDelta.Y, 0, Math.Max(0, cardHeight - vm.SelectedCard.CardTypeHeight));
+                break;
+            case CardElement.Name:
+                vm.SelectedCard.NameX = Math.Clamp(vm.SelectedCard.NameX + scaledDelta.X, 0, Math.Max(0, cardWidth - 220));
+                vm.SelectedCard.NameY = Math.Clamp(vm.SelectedCard.NameY + scaledDelta.Y, 0, Math.Max(0, cardHeight - 35));
+                break;
+            case CardElement.Id:
+                vm.SelectedCard.IdX = Math.Clamp(vm.SelectedCard.IdX + scaledDelta.X, 0, Math.Max(0, cardWidth - 100));
+                vm.SelectedCard.IdY = Math.Clamp(vm.SelectedCard.IdY + scaledDelta.Y, 0, Math.Max(0, cardHeight - 20));
+                break;
+            case CardElement.Footer:
+                vm.SelectedCard.FooterX = Math.Clamp(vm.SelectedCard.FooterX + scaledDelta.X, 0, Math.Max(0, cardWidth - 230));
+                vm.SelectedCard.FooterY = Math.Clamp(vm.SelectedCard.FooterY + scaledDelta.Y, 0, Math.Max(0, cardHeight - 80));
+                break;
+            case CardElement.TitleBox:
+                vm.SelectedCard.TitleBoxX = Math.Clamp(vm.SelectedCard.TitleBoxX + scaledDelta.X, 0, Math.Max(0, cardWidth - vm.SelectedCard.TitleBoxWidth));
+                vm.SelectedCard.TitleBoxY = Math.Clamp(vm.SelectedCard.TitleBoxY + scaledDelta.Y, 0, Math.Max(0, cardHeight - vm.SelectedCard.TitleBoxHeight));
+                break;
+            case CardElement.Author:
+                vm.SelectedCard.AuthorX = Math.Clamp(vm.SelectedCard.AuthorX + scaledDelta.X, 0, Math.Max(0, cardWidth - 150));
+                vm.SelectedCard.AuthorY = Math.Clamp(vm.SelectedCard.AuthorY + scaledDelta.Y, 0, Math.Max(0, cardHeight - 20));
+                break;
+        }
+    }
+
+    private void FrameThumb_DragDelta(object? sender, VectorEventArgs e) => Element_DragDelta(sender, e.Vector, CardElement.Frame);
+    private void TitleBoxThumb_DragDelta(object? sender, VectorEventArgs e) => Element_DragDelta(sender, e.Vector, CardElement.TitleBox);
+    private void ArtThumb_DragDelta(object? sender, VectorEventArgs e) => Element_DragDelta(sender, e.Vector, CardElement.Art);
+    private void FactionThumb_DragDelta(object? sender, VectorEventArgs e) => Element_DragDelta(sender, e.Vector, CardElement.Faction);
+    private void MaxWorkersThumb_DragDelta(object? sender, VectorEventArgs e) => Element_DragDelta(sender, e.Vector, CardElement.MaxWorkersIcon);
+    private void NameThumb_DragDelta(object? sender, VectorEventArgs e) => Element_DragDelta(sender, e.Vector, CardElement.Name);
+    private void IdThumb_DragDelta(object? sender, VectorEventArgs e) => Element_DragDelta(sender, e.Vector, CardElement.Id);
+    private void FooterThumb_DragDelta(object? sender, VectorEventArgs e) => Element_DragDelta(sender, e.Vector, CardElement.Footer);
+    private void InitiativeCostThumb_DragDelta(object? sender, VectorEventArgs e) => Element_DragDelta(sender, e.Vector, CardElement.InitiativeCostIcon);
+    private void ProductionThumb_DragDelta(object? sender, VectorEventArgs e) => Element_DragDelta(sender, e.Vector, CardElement.ProductionIcon);
+    private void CardTypeThumb_DragDelta(object? sender, VectorEventArgs e) => Element_DragDelta(sender, e.Vector, CardElement.CardTypeIcon);
+    private void AuthorThumb_DragDelta(object? sender, VectorEventArgs e) => Element_DragDelta(sender, e.Vector, CardElement.Author);
+    private void AuthorThumb_Tapped(object? sender, TappedEventArgs e) => Element_Tapped(sender, e, CardElement.Author);
 }

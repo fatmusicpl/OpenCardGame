@@ -20,8 +20,16 @@
             </Expander.Header>
             <ScrollViewer HorizontalAlignment="Stretch" HorizontalScrollBarVisibility="Disabled">
                 <StackPanel Spacing="15" HorizontalAlignment="Stretch">
-                    <TextBlock Text="ID Karty:" FontWeight="Bold"/>
-                    <TextBox Text="{Binding SelectedCard.Id}" IsReadOnly="True" Background="#EEEEEE"/>
+                    <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="ID Karty:" FontWeight="Bold"/>
+                            <TextBox Text="{Binding SelectedCard.Id}" IsReadOnly="True" Background="#EEEEEE" MinWidth="100"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="Autor:" FontWeight="Bold"/>
+                            <TextBox Text="{Binding SelectedCard.Author}" /> 
+                        </StackPanel>
+                    </Grid>
                     <TextBlock Text="Nazwa:" FontWeight="Bold"/>
                     <TextBox Text="{Binding SelectedCard.Name}"/>
                     <TextBlock Text="Frakcja:" FontWeight="Bold"/>
@@ -35,14 +43,15 @@
                         <StackPanel Grid.Column="2" Spacing="5"><TextBlock Text="Stal:" FontSize="12"/><NumericUpDown Value="{Binding SelectedCard.Cost.Steel}" Minimum="0" Maximum="100" FormatString="0"/></StackPanel>
                     </Grid>
                     <Separator Margin="0,5"/>
-                    <StackPanel DataContext="{Binding SelectedCard}" x:DataType="core:TerrainCard" Spacing="15">
+                    <!-- Sekcja widoczna tylko dla karty terenu -->
+                    <StackPanel DataContext="{Binding SelectedCard}" x:DataType="core:TerrainCard" Spacing="15"
+                                IsVisible="{Binding $parent[UserControl].DataContext.IsTerrainCardSelected}">
                         <TextBlock Text="Typ Terenu:" FontWeight="Bold"/>
                         <ComboBox ItemsSource="{Binding $parent[UserControl].DataContext.TerrainTypes}" SelectedItem="{Binding TerrainType}" HorizontalAlignment="Stretch"/>
                         
-                        <!-- NOWY WYBÓR IKONY PODTYPU -->
                         <TextBlock Text="Ikona podtypu:" FontWeight="Bold" Margin="0,5,0,0"/>
                         <ComboBox ItemsSource="{Binding $parent[UserControl].DataContext.AvailableCardTypeIcons}" 
-                                  SelectedItem="{Binding CardTypeIconName, Mode=TwoWay}" 
+                                  SelectedItem="{Binding CardTypeIconName}" 
                                   HorizontalAlignment="Stretch"/>
                                   
                         <TextBlock Text="Maks. Robotników:" FontWeight="Bold"/>

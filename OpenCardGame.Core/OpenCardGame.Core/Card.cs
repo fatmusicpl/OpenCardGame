@@ -12,13 +12,45 @@ namespace OpenCardGame.Core;
 [JsonDerivedType(typeof(BuildingCard), "building")]
 [JsonDerivedType(typeof(WeaponCard), "weapon")]
 [JsonDerivedType(typeof(WarriorCard), "warrior")]
+[JsonDerivedType(typeof(WorkerCard), "worker")]
 
 
 public abstract class Card : INotifyPropertyChanged
 {
+    private string? _artworkPath;
+    public string? ArtworkPath
+    {
+        get => _artworkPath;
+        set
+        {
+            if (_artworkPath != value)
+            {
+                _artworkPath = value;
+                OnPropertyChanged(); // To jest kluczowe, aby UI wiedziało o zmianie!
+            }
+        }
+    }
     // --- WŁAŚCIWOŚCI IKONY PODTYPU (CARD TYPE ICON) ---
     private string _cardTypeIconName = "None";
-    public string CardTypeIconName { get => _cardTypeIconName; set { if (_cardTypeIconName != value) { _cardTypeIconName = value; OnPropertyChanged(); } } }
+    public string CardTypeIconName
+    {
+        get => _cardTypeIconName;
+        set
+        {
+            var newValue = value ?? "None";
+            if (_cardTypeIconName != newValue)
+            {
+                _cardTypeIconName = newValue;
+                OnPropertyChanged();
+            }
+        }
+    }
+
+    private bool _isAuthorBold = false;
+    public bool IsAuthorBold { get => _isAuthorBold; set { if (_isAuthorBold != value) { _isAuthorBold = value; OnPropertyChanged(); } } }
+
+    private bool _isAuthorItalic = false;
+    public bool IsAuthorItalic { get => _isAuthorItalic; set { if (_isAuthorItalic != value) { _isAuthorItalic = value; OnPropertyChanged(); } } }
 
     private const double CardTypeAspectRatio = 5.0 / 6.0;
     private bool _isUpdatingCardTypeSize = false;
@@ -26,7 +58,7 @@ public abstract class Card : INotifyPropertyChanged
     private double _cardTypeX = 10;
     public double CardTypeX { get => _cardTypeX; set { if (_cardTypeX != value) { _cardTypeX = value; OnPropertyChanged(); } } }
 
-    private double _cardTypeY = 10;
+    private double _cardTypeY = 10; 
     public double CardTypeY { get => _cardTypeY; set { if (_cardTypeY != value) { _cardTypeY = value; OnPropertyChanged(); } } }
 
     private double _cardTypeWidth = 60;
@@ -146,8 +178,6 @@ public abstract class Card : INotifyPropertyChanged
         set { if (_productionType != value) { _productionType = value; OnPropertyChanged(); } }
     }
 
-    private const double ProductionAspectRatio = 1.0584; // Dopasuj, jeśli ikony nie są kwadratowe
-    private bool _isUpdatingProductionSize = false;
 
     private double _productionX = 150;
     public double ProductionX { get => _productionX; set { if (_productionX != value) { _productionX = value; OnPropertyChanged(); } } }
@@ -159,38 +189,14 @@ public abstract class Card : INotifyPropertyChanged
     public double ProductionWidth
     {
         get => _productionWidth;
-        set
-        {
-            if (_isUpdatingProductionSize) return;
-            if (System.Math.Abs(_productionWidth - value) > 0.01)
-            {
-                _isUpdatingProductionSize = true;
-                _productionWidth = value;
-                _productionHeight = value / ProductionAspectRatio;
-                OnPropertyChanged();
-                OnPropertyChanged(nameof(ProductionHeight));
-                _isUpdatingProductionSize = false;
-            }
-        }
+        set { if (_productionWidth != value) { _productionWidth = value; OnPropertyChanged(); } }
     }
 
     private double _productionHeight = 60;
     public double ProductionHeight
     {
         get => _productionHeight;
-        set
-        {
-            if (_isUpdatingProductionSize) return;
-            if (System.Math.Abs(_productionHeight - value) > 0.01)
-            {
-                _isUpdatingProductionSize = true;
-                _productionHeight = value;
-                _productionWidth = value * ProductionAspectRatio;
-                OnPropertyChanged();
-                OnPropertyChanged(nameof(ProductionWidth));
-                _isUpdatingProductionSize = false;
-            }
-        }
+        set { if (_productionHeight != value) { _productionHeight = value; OnPropertyChanged(); } }
     }
 
     private int _productionZIndex = 7;
@@ -277,6 +283,35 @@ public abstract class Card : INotifyPropertyChanged
         set { if (_id != value) { _id = value; OnPropertyChanged(); } }
     }
 
+    private string _author = string.Empty;
+    public string Author
+    {
+        get => _author;
+        set { if (_author != value) { _author = value; OnPropertyChanged(); } }
+    }
+
+    // --- WŁAŚCIWOŚCI AUTORA KARTY ---
+    private double _authorX = 40;
+    public double AuthorX { get => _authorX; set { if (_authorX != value) { _authorX = value; OnPropertyChanged(); } } }
+
+    private double _authorY = 55;
+    public double AuthorY { get => _authorY; set { if (_authorY != value) { _authorY = value; OnPropertyChanged(); } } }
+
+    private int _authorZIndex = 10;
+    public int AuthorZIndex { get => _authorZIndex; set { if (_authorZIndex != value) { _authorZIndex = value; OnPropertyChanged(); } } }
+
+    private string _authorColor = "#D3D3D3";
+    public string AuthorColor { get => _authorColor; set { if (_authorColor != value) { _authorColor = value; OnPropertyChanged(); } } }
+
+    private double _authorFontSize = 10;
+    public double AuthorFontSize { get => _authorFontSize; set { if (_authorFontSize != value) { _authorFontSize = value; OnPropertyChanged(); } } }
+
+    private bool _authorIsVisible = true;
+    public bool AuthorIsVisible { get => _authorIsVisible; set { if (_authorIsVisible != value) { _authorIsVisible = value; OnPropertyChanged(); } } }
+
+    private double _authorOpacity = 1.0;
+    public double AuthorOpacity { get => _authorOpacity; set { if (_authorOpacity != value) { _authorOpacity = value; OnPropertyChanged(); } } }
+
     private string _name = string.Empty;
     public string Name
     {
@@ -302,7 +337,6 @@ public abstract class Card : INotifyPropertyChanged
     public Cost Cost { get; set; } = new();
     public Consumption Consumption { get; set; } = new();
     public List<Bonus> Bonuses { get; set; } = [];
-    public string? ArtworkPath { get; set; }
 
     // --- WŁAŚCIWOŚCI NAZWY KARTY ---
     private double _nameX = 40;
@@ -608,5 +642,6 @@ public enum ProductionType
 {
     None,
     Food5,
-    Food4Initiative2
+    Food4Initiative2,
+    Food3Oil1Ore1
 }

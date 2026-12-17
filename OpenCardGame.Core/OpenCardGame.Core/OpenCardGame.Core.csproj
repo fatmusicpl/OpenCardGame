@@ -65,6 +65,7 @@
     <None Remove="Assets\Icons\CardTypes\vehicle1.png" />
     <None Remove="Assets\Icons\CardTypes\vehicle2.png" />
     <None Remove="Assets\Icons\CardTypes\vehicle3.png" />
+    <None Remove="Assets\Icons\CardTypes\worker1.png" />
     <None Remove="Assets\Icons\Costs\initiative1.png" />
     <None Remove="Assets\Icons\Costs\initiative10.png" />
     <None Remove="Assets\Icons\Costs\initiative11.png" />
@@ -79,6 +80,7 @@
     <None Remove="Assets\Icons\Costs\initiative5.png" />
     <None Remove="Assets\Icons\Costs\initiative6.png" />
     <None Remove="Assets\Icons\Costs\initiative8.png" />
+    <None Remove="Assets\Production\food3oil1ore1.png" />
     <None Remove="Assets\Production\food4initiative2.png" />
     <None Remove="Assets\Production\food5.png" />
     <None Remove="Assets\TitleBoxes\Neutral1.png" />
@@ -146,6 +148,7 @@
     <EmbeddedResource Include="Assets\Icons\CardTypes\vehicle1.png" />
     <EmbeddedResource Include="Assets\Icons\CardTypes\vehicle2.png" />
     <EmbeddedResource Include="Assets\Icons\CardTypes\vehicle3.png" />
+    <EmbeddedResource Include="Assets\Icons\CardTypes\worker1.png" />
     <EmbeddedResource Include="Assets\Icons\Costs\initiative1.png" />
     <EmbeddedResource Include="Assets\Icons\Costs\initiative10.png" />
     <EmbeddedResource Include="Assets\Icons\Costs\initiative11.png" />
@@ -160,6 +163,7 @@
     <EmbeddedResource Include="Assets\Icons\Costs\initiative5.png" />
     <EmbeddedResource Include="Assets\Icons\Costs\initiative6.png" />
     <EmbeddedResource Include="Assets\Icons\Costs\initiative8.png" />
+    <EmbeddedResource Include="Assets\Production\food3oil1ore1.png" />
     <EmbeddedResource Include="Assets\Production\food4initiative2.png" />
     <EmbeddedResource Include="Assets\Production\food5.png" />
     <EmbeddedResource Include="Assets\TitleBoxes\Neutral1.png" />

@@ -6,6 +6,7 @@ using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Controls;
+using Avalonia.Styling;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using OpenCardGame.CardMaker.Services;
@@ -15,7 +16,7 @@ using OpenCardGame.Core.Models;
 
 namespace OpenCardGame.CardMaker.ViewModels;
 
-public enum CardElement { None, Name, Id, Art, Footer, Faction, MaxWorkersIcon, Frame, TitleBox, InitiativeCostIcon, ProductionIcon, CardTypeIcon }
+public enum CardElement { None, Name, Id, Art, Footer, Faction, MaxWorkersIcon, Frame, TitleBox, InitiativeCostIcon, ProductionIcon, CardTypeIcon, Author }
 
 public record ColorOption(string Name, string Hex);
 
@@ -47,6 +48,7 @@ public partial class MainWindowViewModel : ViewModelBase
     // Stany zaznaczenia
     [ObservableProperty] private bool _isNameSelected;
     [ObservableProperty] private bool _isIdSelected;
+    [ObservableProperty] private bool _isAuthorSelected;
     [ObservableProperty] private bool _isArtSelected;
     [ObservableProperty] private bool _isFooterSelected;
     [ObservableProperty] private bool _isFactionSelected;
@@ -63,6 +65,7 @@ public partial class MainWindowViewModel : ViewModelBase
     [ObservableProperty] private string? _selectedSetCode;
     [ObservableProperty] private string? _newSetCode;
 
+
     public IReadOnlyList<Faction> Factions { get; } = Enum.GetValues<Faction>();
     public IReadOnlyList<TerrainType> TerrainTypes { get; } = Enum.GetValues<TerrainType>();
     public IReadOnlyList<BackgroundOption> BackgroundOptions { get; } = Enum.GetValues<BackgroundOption>();
@@ -71,7 +74,6 @@ public partial class MainWindowViewModel : ViewModelBase
 
     public bool IsTerrainCardSelected => SelectedCard is TerrainCard;
 
-
     public void RebuildLayers()
     {
         Layers.Clear();
@@ -79,21 +81,21 @@ public partial class MainWindowViewModel : ViewModelBase
 
         var card = SelectedCard;
 
-        // 1. Dodaj tła (mogą być wielokrotne)
         foreach (var bg in card.BackgroundLayers)
             Layers.Add(new LayerItemViewModel(card, $"Tło: {bg.ImagePath}", CardElement.None, bg));
 
-        // 2. Dodaj stałe elementy
         Layers.Add(new LayerItemViewModel(card, "Ramka", CardElement.Frame));
         Layers.Add(new LayerItemViewModel(card, "Tło nazwy", CardElement.TitleBox));
         Layers.Add(new LayerItemViewModel(card, "Nazwa", CardElement.Name));
         Layers.Add(new LayerItemViewModel(card, "ID Karty", CardElement.Id));
+        Layers.Add(new LayerItemViewModel(card, "Autor", CardElement.Author));
         Layers.Add(new LayerItemViewModel(card, "Grafika / Art", CardElement.Art));
         Layers.Add(new LayerItemViewModel(card, "Stopka", CardElement.Footer));
         Layers.Add(new LayerItemViewModel(card, "Frakcja", CardElement.Faction));
         Layers.Add(new LayerItemViewModel(card, "Robotnicy", CardElement.MaxWorkersIcon));
         Layers.Add(new LayerItemViewModel(card, "Koszt Inicjatywy", CardElement.InitiativeCostIcon));
         Layers.Add(new LayerItemViewModel(card, "Produkcja", CardElement.ProductionIcon));
+        Layers.Add(new LayerItemViewModel(card, "Ikona Podtypu", CardElement.CardTypeIcon)); 
 
         SortLayers();
     }
@@ -167,7 +169,20 @@ public partial class MainWindowViewModel : ViewModelBase
         "#C0C0C0", // Srebrny
         "#FF4C4C", // Czerwony
         "#4C9AFF", // Niebieski
-        "#4CFF4C"  // Zielony
+        "#4CFF4C", // Zielony
+        "#FFA500", // Pomarańczowy
+        "#800080", // Purpurowy
+        "#00FFFF", // Cyjan
+        "#FF00FF", // Magenta
+        "#8B4513", // Brązowy
+        "#2E8B57", // Morski
+        "#DC143C", // Karmazynowy
+        "#FFC0CB", // Różowy
+        "#FFDAB9", // Brzoskwinia
+        "#E6E6FA", // Lawendowy
+        "#F5F5DC", // Beżowy
+        "#708090", // Łupkowy
+        "#36454F"  // Antracyt
     };
 
     public ObservableCollection<string> AvailableCardTypeIcons { get; } = new();
@@ -196,8 +211,10 @@ public partial class MainWindowViewModel : ViewModelBase
         { "Sword", new[] { "sword1.png", "sword2.png", "sword3.png" } },
         { "Tank", new[] { "tank1.png", "tank2.png", "tank3.png" } },
         { "Vehicle", new[] { "vehicle1.png", "vehicle2.png", "vehicle3.png" } },
+        { "Worker", new[] { "worker1.png" } },
         //{ "Drone", new[] { "drone1.png" } },
-        //{ "AA", new[] { "aa1.png" }  }
+        //{ "AA", new[] { "aa1.png" }  },
+        
     };
 
     private void UpdateAvailableCardTypeIcons()
@@ -205,13 +222,21 @@ public partial class MainWindowViewModel : ViewModelBase
         if (SelectedCard == null) return;
 
         string? subtype = null;
-        if (SelectedCard is TerrainCard tc) subtype = tc.TerrainType.ToString();
+
+        if (SelectedCard is TerrainCard tc)
+        {
+            subtype = tc.TerrainType.ToString();
+        }
+        else if (SelectedCard is WorkerCard)
+        {
+            subtype = "Worker"; // Klucz w _iconMapping
+        }
+        // else if (SelectedCard is WarriorCard wc) { subtype = wc.WeaponType.ToString(); } // przyszłość
 
         if (subtype != null && _iconMapping.ContainsKey(subtype))
         {
             var targetIcons = _iconMapping[subtype];
 
-            // Aktualizujemy listę tylko wtedy, gdy faktycznie zmienił się podtyp
             bool listChanged = AvailableCardTypeIcons.Count != targetIcons.Length;
             if (!listChanged)
             {
@@ -232,7 +257,6 @@ public partial class MainWindowViewModel : ViewModelBase
                     AvailableCardTypeIcons.Add(icon);
             }
 
-            // Jeśli karta nie ma przypisanej ikony lub wybrana ikona nie pasuje do nowego podtypu, ustaw domyślną
             if (string.IsNullOrEmpty(SelectedCard.CardTypeIconName) || !targetIcons.Contains(SelectedCard.CardTypeIconName))
             {
                 SelectedCard.CardTypeIconName = targetIcons.FirstOrDefault() ?? "None";
@@ -311,7 +335,8 @@ public partial class MainWindowViewModel : ViewModelBase
     public List<ProductionOption> AvailableProductions { get; } = new()
     {
         new(ProductionType.Food5, "5 żywności"),
-        new(ProductionType.Food4Initiative2, "4 żywności + 2 inicjatywy")
+        new(ProductionType.Food4Initiative2, "4 żywności + 2 inicjatywy"),
+        new(ProductionType.Food3Oil1Ore1, "3 żywności + 1 ropy + 1 rudy"),
     };
 
     public MainWindowViewModel()
@@ -319,18 +344,61 @@ public partial class MainWindowViewModel : ViewModelBase
         var savedCards = _storageService.Load();
         Cards = new ObservableCollection<Card>(savedCards);
 
+        // Napraw wszystkie karty przy starcie
+        foreach (var card in Cards)
+        {
+            if (card is TerrainCard tc && string.IsNullOrEmpty(card.CardTypeIconName))
+            {
+                var subtype = tc.TerrainType.ToString();
+                if (_iconMapping.ContainsKey(subtype))
+                {
+                    card.CardTypeIconName = _iconMapping[subtype].FirstOrDefault() ?? "None";
+                }
+                else
+                {
+                    card.CardTypeIconName = "None";
+                }
+            }
+            else if (string.IsNullOrEmpty(card.CardTypeIconName))
+            {
+                card.CardTypeIconName = "None";
+            }
+        }
+
         SelectedSetCode = SetCodes.FirstOrDefault();
-
-        // Jeśli wczytano karty, zaznacz pierwszą
-        if (Cards.Count > 0)
-            SelectedCard = Cards[0];
-
+        if (Cards.Count > 0) SelectedCard = Cards[0];
         RebuildLayers();
     }
 
     [RelayCommand]
     public void SaveCards()
     {
+        foreach (var card in Cards)
+        {
+            if (card is TerrainCard tc)
+            {
+                var subtype = tc.TerrainType.ToString();
+                if (_iconMapping.ContainsKey(subtype))
+                {
+                    var targetIcons = _iconMapping[subtype];
+                    if (string.IsNullOrEmpty(card.CardTypeIconName) || !targetIcons.Contains(card.CardTypeIconName))
+                        card.CardTypeIconName = targetIcons.FirstOrDefault() ?? "None";
+                }
+                else
+                    card.CardTypeIconName = "None";
+            }
+            else if (card is WorkerCard)
+            {
+                var targetIcons = _iconMapping["Worker"];
+                if (string.IsNullOrEmpty(card.CardTypeIconName) || !targetIcons.Contains(card.CardTypeIconName))
+                    card.CardTypeIconName = targetIcons.FirstOrDefault() ?? "None";
+            }
+            else if (string.IsNullOrEmpty(card.CardTypeIconName))
+            {
+                card.CardTypeIconName = "None";
+            }
+        }
+
         _storageService.Save(Cards);
     }
 
@@ -408,6 +476,7 @@ public partial class MainWindowViewModel : ViewModelBase
     {
         CardElement.Name => IsNameSelected,
         CardElement.Id => IsIdSelected,
+        CardElement.Author => IsAuthorSelected,
         CardElement.Art => IsArtSelected,
         CardElement.Footer => IsFooterSelected,
         CardElement.Faction => IsFactionSelected,
@@ -434,6 +503,7 @@ public partial class MainWindowViewModel : ViewModelBase
             IsInitiativeCostIconSelected = false;
             IsProductionIconSelected = false;
             IsCardTypeIconSelected = false;
+            IsAuthorSelected = false;
         }
 
         switch (element)
@@ -448,6 +518,7 @@ public partial class MainWindowViewModel : ViewModelBase
             case CardElement.InitiativeCostIcon: IsInitiativeCostIconSelected = !IsInitiativeCostIconSelected || !isShiftPressed; break;
             case CardElement.ProductionIcon: IsProductionIconSelected = !IsProductionIconSelected || !isShiftPressed; break;
             case CardElement.CardTypeIcon: IsCardTypeIconSelected = !IsCardTypeIconSelected || !isShiftPressed; break;
+            case CardElement.Author: IsAuthorSelected = !IsAuthorSelected || !isShiftPressed; break;
         }
     }
 
@@ -463,6 +534,7 @@ public partial class MainWindowViewModel : ViewModelBase
         IsInitiativeCostIconSelected = false;
         IsProductionIconSelected = false;
         IsCardTypeIconSelected = false;
+        IsAuthorSelected = false;
     }
 
     [RelayCommand]
@@ -477,6 +549,11 @@ public partial class MainWindowViewModel : ViewModelBase
         NewSetCode = string.Empty;
     }
 
+
+    public IReadOnlyList<string> NewCardTypes { get; } = new List<string> { "Terrain", "Worker" };
+
+    [ObservableProperty] private string? _selectedNewCardType = "Terrain";
+
     [RelayCommand]
     private void CreateCard()
     {
@@ -490,7 +567,29 @@ public partial class MainWindowViewModel : ViewModelBase
                 if (int.TryParse(card.Id.Substring(prefix.Length), out int num) && num > maxNumber) maxNumber = num;
             }
         }
-        var newCard = new TerrainCard { Id = $"{SelectedSetCode}.{maxNumber + 1:0000}", Name = "Nowy Teren", Faction = Faction.Neutral, TerrainType = TerrainType.Plains };
+
+        Card newCard;
+
+        if (SelectedNewCardType == "Worker")
+        {
+            newCard = new WorkerCard
+            {
+                Id = $"{SelectedSetCode}.{maxNumber + 1:0000}",
+                Name = "Nowy Robotnik",
+                Faction = Faction.Neutral
+            };
+        }
+        else // Domyślnie Terrain
+        {
+            newCard = new TerrainCard
+            {
+                Id = $"{SelectedSetCode}.{maxNumber + 1:0000}",
+                Name = "Nowy Teren",
+                Faction = Faction.Neutral,
+                TerrainType = TerrainType.Plains
+            };
+        }
+
         Cards.Add(newCard);
         SelectedCard = newCard;
         ClearSelection();

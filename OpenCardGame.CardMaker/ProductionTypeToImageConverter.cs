@@ -16,6 +16,7 @@ public class ProductionTypeToImageConverter : IValueConverter
             {
                 ProductionType.Food5 => "food5.png",
                 ProductionType.Food4Initiative2 => "food4initiative2.png",
+                ProductionType.Food3Oil1Ore1 => "food3oil1ore1.png",
                 _ => string.Empty
             };
 
