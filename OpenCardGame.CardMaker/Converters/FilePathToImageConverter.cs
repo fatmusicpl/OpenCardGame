@@ -4,7 +4,7 @@ using System.IO;
 using Avalonia.Data.Converters;
 using Avalonia.Media.Imaging;
 
-namespace OpenCardGame.CardMaker;
+namespace OpenCardGame.CardMaker.Converters;
 
 public class FilePathToImageConverter : IValueConverter
 {

@@ -1,26 +1,26 @@
 ﻿<Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="using:OpenCardGame.CardMaker"
+             xmlns:conv="using:OpenCardGame.CardMaker.Converters"
              x:Class="OpenCardGame.CardMaker.App"
              RequestedThemeVariant="Default">
              
     <Application.Resources>
-        <local:BackgroundOptionToBrushConverter x:Key="BgConverter"/>
-        <local:FactionToImageConverter x:Key="FactionImgConverter"/>
-        <local:MaxWorkersToImageConverter x:Key="MaxWorkersImgConverter"/>
-        <local:StringToFontFamilyConverter x:Key="FontFamilyConverter"/>
-        <local:FontNameConverter x:Key="FontNameConverter"/>
-        <local:BoolToFontWeightConverter x:Key="BoldConverter"/>
-        <local:BoolToFontStyleConverter x:Key="ItalicConverter"/>
-        <local:FrameToImageConverter x:Key="FrameImgConverter"/>
-        <local:TitleBoxToImageConverter x:Key="TitleBoxImgConverter"/>
-        <local:HexToBrushConverter x:Key="HexToBrushConverter"/>
-        <local:BackgroundNameToBitmapConverter x:Key="BackgroundNameToBitmapConverter"/>
-        <local:CostToImageConverter x:Key="CostImgConverter"/>
-        <local:ProductionTypeToImageConverter x:Key="ProductionImgConverter"/>
-        <local:CardTypeIconToImageConverter x:Key="CardTypeIconImgConverter"/>
-        <local:FilePathToImageConverter x:Key="FilePathToImageConverter"/>
-
+        <conv:BackgroundOptionToBrushConverter x:Key="BgConverter"/>
+        <conv:FactionToImageConverter x:Key="FactionImgConverter"/>
+        <conv:MaxWorkersToImageConverter x:Key="MaxWorkersImgConverter"/>
+        <conv:StringToFontFamilyConverter x:Key="FontFamilyConverter"/>
+        <conv:FontNameConverter x:Key="FontNameConverter"/>
+        <conv:BoolToFontWeightConverter x:Key="BoldConverter"/>
+        <conv:BoolToFontStyleConverter x:Key="ItalicConverter"/>
+        <conv:FrameToImageConverter x:Key="FrameImgConverter"/>
+        <conv:TitleBoxToImageConverter x:Key="TitleBoxImgConverter"/>
+        <conv:HexToBrushConverter x:Key="HexToBrushConverter"/>
+        <conv:BackgroundNameToBitmapConverter x:Key="BackgroundNameToBitmapConverter"/>
+        <conv:CostToImageConverter x:Key="CostImgConverter"/>
+        <conv:ProductionTypeToImageConverter x:Key="ProductionImgConverter"/>
+        <conv:CardTypeIconToImageConverter x:Key="CardTypeIconImgConverter"/>
+        <conv:FilePathToImageConverter x:Key="FilePathToImageConverter"/>
     </Application.Resources>
     
     <Application.Styles>

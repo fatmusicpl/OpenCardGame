@@ -4,7 +4,7 @@ using Avalonia.Data.Converters;
 using Avalonia.Media;
 using OpenCardGame.Core;
 
-namespace OpenCardGame.CardMaker;
+namespace OpenCardGame.CardMaker.Converters;
 
 public class BackgroundOptionToBrushConverter : IValueConverter
 {

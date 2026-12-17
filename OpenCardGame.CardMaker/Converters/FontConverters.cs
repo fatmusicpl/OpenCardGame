@@ -3,7 +3,7 @@ using System.Globalization;
 using Avalonia.Data.Converters;
 using Avalonia.Media;
 
-namespace OpenCardGame.CardMaker;
+namespace OpenCardGame.CardMaker.Converters;
 
 // Konwerter zamieniający ścieżkę (string) na obiekt czcionki
 public class StringToFontFamilyConverter : IValueConverter

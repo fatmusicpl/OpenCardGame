@@ -3,7 +3,7 @@ using System.Globalization;
 using Avalonia.Data.Converters;
 using Avalonia.Media;
 
-namespace OpenCardGame.CardMaker; // <-- TO JEST KLUCZOWE (bez .Converters itp.)
+namespace OpenCardGame.CardMaker.Converters; // <-- TO JEST KLUCZOWE (bez .Converters itp.)
 
 public class HexToBrushConverter : IValueConverter
 {
